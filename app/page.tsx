@@ -1,5 +1,6 @@
 import { SiteNavbar } from "@/components/layout";
 import { CommandPaletteProvider } from "@/components/features/command";
+import { ScrollProgress } from "@/components/features/scroll";
 import { Button } from "@/components/ui/button";
 import { createCommandGroups } from "@/lib/content/command-actions";
 import { getContent } from "@/lib/content";
@@ -11,6 +12,7 @@ export default async function Home() {
   return (
     <CommandPaletteProvider groups={commandGroups}>
       <main className="min-h-dvh bg-background text-foreground">
+        <ScrollProgress />
         <SiteNavbar
           commandHint={content.hero.commandHint}
           navigation={content.navigation}
@@ -28,6 +30,7 @@ export default async function Home() {
           </h1>
           <Button className="mt-6">Start Building</Button>
         </section>
+        <div aria-hidden="true" className="h-[60dvh]" data-testid="scroll-smoke-space" />
       </main>
     </CommandPaletteProvider>
   );

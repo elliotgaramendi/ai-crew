@@ -117,6 +117,13 @@
   --hero-grid: oklch(0.72 0.07 220 / 24%);
   --hero-node: oklch(0.67 0.18 205);
   --hero-line: oklch(0.76 0.08 205 / 42%);
+  --progress-gradient: linear-gradient(
+    90deg,
+    var(--brand),
+    var(--brand-2),
+    var(--brand-3),
+    var(--chart-5)
+  );
 
   /* Shadows */
   --glow-primary: 0 24px 80px oklch(0.62 0.19 238 / 18%);
@@ -180,6 +187,13 @@
   --hero-grid: oklch(0.66 0.12 215 / 16%);
   --hero-node: oklch(0.76 0.16 195);
   --hero-line: oklch(0.7 0.11 205 / 30%);
+  --progress-gradient: linear-gradient(
+    90deg,
+    var(--brand),
+    var(--brand-2),
+    var(--brand-3),
+    var(--chart-5)
+  );
 
   /* Shadows */
   --glow-primary: 0 24px 92px oklch(0.68 0.17 220 / 23%);
