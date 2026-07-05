@@ -4,6 +4,7 @@ import { Command, Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useCommandPalette } from "@/components/layout/command-palette";
 import { cn } from "@/lib/utils";
 
 type NavigationItem = {
@@ -23,6 +24,7 @@ export function SiteNavbarClient({
   commandHint,
 }: SiteNavbarClientProps) {
   const menuId = useId();
+  const { openCommandPalette } = useCommandPalette();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -107,9 +109,9 @@ export function SiteNavbarClient({
         <div className="col-start-2 row-start-1 flex items-center justify-end gap-2 md:col-start-3">
           {commandHint ? (
             <Button
-              aria-label={`${commandHint}. Command palette coming soon.`}
+              aria-label="Open command palette"
               className="hidden font-mono text-xs text-muted-foreground lg:inline-flex"
-              disabled
+              onClick={openCommandPalette}
               size="sm"
               type="button"
               variant="outline"
