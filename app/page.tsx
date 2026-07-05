@@ -1,6 +1,6 @@
 import { SiteNavbar } from "@/components/layout";
+import { CommandPaletteProvider } from "@/components/features/command";
 import { Button } from "@/components/ui/button";
-import { CommandPaletteProvider } from "@/features/command";
 import { createCommandGroups } from "@/lib/content/command-actions";
 import { getContent } from "@/lib/content";
 

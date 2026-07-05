@@ -10,8 +10,8 @@ import {
   type ReactNode,
 } from "react";
 
-import { CommandPaletteDialog } from "@/features/command/command-palette-dialog";
-import { useCommandAction } from "@/features/command/use-command-action";
+import { CommandPaletteDialog } from "@/components/features/command/command-palette-dialog";
+import { useCommandAction } from "@/components/features/command/use-command-action";
 import type { CommandGroup } from "@/types/command";
 
 type CommandPaletteContextValue = {

@@ -4,7 +4,7 @@ import { Command, Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { useCommandPalette } from "@/features/command";
+import { useCommandPalette } from "@/components/features/command";
 import { cn } from "@/lib/utils";
 
 type NavigationItem = {

@@ -11,8 +11,8 @@ This project uses a practical clean architecture for a single Next.js App Router
 - `components/cards/`: reusable visual cards shared by sections.
 - `components/visuals/`: 2D diagrams and non-Three visualizations.
 - `components/three/`: React Three Fiber scenes and client-only 3D helpers.
-- `features/`: interactive product features with their own state, hooks, and UI composition.
-- `providers/`: global client infrastructure providers.
+- `components/features/`: interactive product features with their own state, hooks, and UI composition.
+- `components/providers/`: global client infrastructure providers.
 - `config/`: stable site configuration and navigation.
 - `data/`: local editable content.
 - `lib/content/`: content schemas, normalization, and server-side content access.
@@ -32,7 +32,7 @@ The `/app/api/content/route.ts` route will be an HTTP adapter over the same norm
 - `app/page.tsx` may import server-side content access when the content layer exists.
 - Keep shadcn components owned source in `components/ui`.
 - Keep feature behavior out of `components/layout`; layout is visual structure only.
-- Keep app-wide providers in `providers/`, not in visual component folders.
+- Keep app-wide providers in `components/providers/`, not in visual layout folders.
 - Keep `lib/utils.ts` as the canonical utility module for shadcn's `cn()`.
 - Do not add a `src` directory.
 - Do not add generic `domain/`, `application/`, or `infrastructure/` folders unless the app grows beyond this site.
