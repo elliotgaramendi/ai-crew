@@ -1,5 +1,6 @@
 import { ArrowRight, Command, Cpu, FlaskConical, Network, Users } from "lucide-react";
 
+import { HeroNeuralScene } from "@/components/three/hero-neural-scene";
 import { buttonVariants } from "@/components/ui/button";
 import type { SiteContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,12 @@ export function HeroSection({ hero, stats }: HeroSectionProps) {
       id={hero.id}
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,color-mix(in_oklch,var(--brand)_16%,transparent),transparent_34%),radial-gradient(circle_at_20%_58%,color-mix(in_oklch,var(--brand-2)_14%,transparent),transparent_28%),radial-gradient(circle_at_78%_58%,color-mix(in_oklch,var(--brand-3)_12%,transparent),transparent_30%)]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-80"
+      >
+        <HeroNeuralScene />
+      </div>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,var(--background)_94%)]" />
 
       <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-center pt-20">
