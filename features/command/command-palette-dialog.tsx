@@ -2,7 +2,7 @@
 
 import { ArrowRight, ExternalLink } from "lucide-react";
 
-import { CommandActionIcon } from "@/components/command/command-action-icon";
+import { CommandActionIcon } from "@/features/command/command-action-icon";
 import {
   Command,
   CommandDialog,
