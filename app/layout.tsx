@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AppProviders } from "@/components/layout/providers";
+import { getContent } from "@/lib/content";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,10 +14,51 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "IAgent Crew",
+const fallbackMetadata = {
+  title: "AI Crew",
   description: "AI Engineering Lab building intelligent systems.",
 };
+
+function getMetadataBase(url: string) {
+  try {
+    return new URL(url);
+  } catch {
+    return undefined;
+  }
+}
+
+export function generateMetadata(): Metadata {
+  try {
+    const { seo, site } = getContent();
+    const title = seo.title || fallbackMetadata.title;
+    const description = seo.description || fallbackMetadata.description;
+    const image = seo.image ?? undefined;
+
+    return {
+      metadataBase: getMetadataBase(site.url),
+      title,
+      description,
+      keywords: seo.keywords,
+      openGraph: {
+        title,
+        description,
+        images: image ? [{ url: image }] : undefined,
+        locale: "en",
+        siteName: site.name,
+        type: "website",
+        url: site.url,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: image ? [image] : undefined,
+      },
+    };
+  } catch {
+    return fallbackMetadata;
+  }
+}
 
 export default function RootLayout({
   children,
@@ -26,9 +69,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <AppProviders>{children}</AppProviders>
+      </body>
     </html>
   );
 }
