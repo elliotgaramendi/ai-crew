@@ -5,7 +5,7 @@
     "name": "AI Crew",
     "shortName": "AI Crew",
     "description": "An AI Engineering crew building intelligent systems with reason, purpose, and real-world value.",
-    "url": "https://example.com",
+    "url": "https://elliotgaramendi.github.io/elliotgaramendi-cv/",
     "location": "Lima, Peru",
     "institution": {
       "program": "Master's in Artificial Intelligence",
@@ -24,7 +24,7 @@
       "Lima",
       "UNMSM"
     ],
-    "image": null
+    "image": "https://i.postimg.cc/x9MyhM3D/react-system.webp"
   },
   "navigation": [
     {
@@ -60,7 +60,7 @@
   ],
   "hero": {
     "id": "hero",
-    "eyebrow": "AI Engineering Laboratory - 2026",
+    "eyebrow": "AI Engineering Laboratory - Software with purpose",
     "title": "We build intelligent systems with reason, purpose, and real-world value.",
     "description": "A crew of AI master's candidates developing, researching, and designing intelligent systems, agents, retrieval workflows, context engines, and frontier-level AI solutions from Lima.",
     "actions": [
@@ -79,36 +79,46 @@
       "fallbackLabel": "AI Crew neural systems visualization"
     }
   },
-  "stats": [
-    {
-      "label": "Engineers",
-      "value": "4",
-      "description": "AI-focused builders and researchers"
-    },
-    {
-      "label": "Systems in production",
-      "value": "8+",
-      "description": "Platforms, APIs, databases, and data tools"
-    },
-    {
-      "label": "Research threads",
-      "value": "7",
-      "description": "Open technical and academic explorations"
-    },
-    {
-      "label": "Years combined",
-      "value": "24+",
-      "description": "Combined engineering and technology experience"
-    }
-  ],
-  "crew": [
+  "stats": {
+    "id": "stats",
+    "title": "Operational signal",
+    "description": "A compact snapshot of the crew, systems, research, and combined experience behind the lab.",
+    "items": [
+      {
+        "label": "Engineers",
+        "value": "4",
+        "description": "AI-focused builders and researchers"
+      },
+      {
+        "label": "Systems in production",
+        "value": "8+",
+        "description": "Platforms, APIs, databases, and data tools"
+      },
+      {
+        "label": "Research threads",
+        "value": "7",
+        "description": "Open technical and academic explorations"
+      },
+      {
+        "label": "Years combined",
+        "value": "24+",
+        "description": "Combined engineering and technology experience"
+      }
+    ]
+  },
+  "crew": {
+    "id": "crew",
+    "eyebrow": "The Crew",
+    "title": "Four builders, one AI operating room.",
+    "description": "Each profile represents a specialization. Together, they form a practical AI engineering crew across software, data, infrastructure, and applied intelligence.",
+    "items": [
     {
       "name": "Elliot Garamendi",
       "initials": "EG",
       "role": "AI Engineer",
       "specialty": "Knowledge systems, frontend, and teaching",
       "description": "Software developer specialized in React, Nest.js, Python, Azure, and the integration of frontier models and agents. Focused on user experience, performance, quality, architecture, continuous research, and teaching.",
-      "avatar": "https://i.postimg.cc/Y9RgrNNQ/elliotgaramendi-suit.webp",
+      "avatar": "https://i.postimg.cc/0jg7F7Wh/elliotgaramendi-suit-smile.webp",
       "accent": "#23B5E8",
       "yearsExperience": 5,
       "tech": ["React", "Nest.js", "Python", "Azure", "OpenAI"],
@@ -183,7 +193,8 @@
         }
       ]
     }
-  ],
+    ]
+  },
   "dna": {
     "id": "dna",
     "eyebrow": "Engineering DNA",
@@ -268,264 +279,320 @@
       }
     ]
   },
-  "projects": [
-    {
-      "title": "Discogs Data API",
-      "category": "AI Data Applications",
-      "problem": "Music release data needs fast exploration across genres, countries, and artists.",
-      "solution": "A FastAPI service over a Discogs dataset pipeline using MinIO, Parquet, Docker, and Uvicorn.",
-      "metric": {
-        "value": "OAS 3.1",
-        "label": "API contract"
-      },
-      "technologies": ["FastAPI", "Uvicorn", "MinIO", "Parquet", "Docker"],
-      "links": [
-        {
-          "label": "Swagger",
+  "projects": {
+    "id": "projects",
+    "eyebrow": "Projects",
+    "title": "From lab workflows to working systems.",
+    "description": "Case studies from the master's program where data engineering, backend architecture, and applied AI practices become usable software.",
+    "items": [
+      {
+        "title": "Discogs Data Pipeline & Analytics API",
+        "category": "Data Engineering",
+        "problem": "Process and expose millions of music records efficiently for fast analytical queries and REST consumption.",
+        "solution": "Built a complete data pipeline using MinIO, SingleStore, Parquet, Apache Zeppelin, and FastAPI to ingest, optimize, analyze, and serve Discogs data through REST APIs.",
+        "architectureFlow": [
+          "CSV to MinIO",
+          "MinIO to SingleStore bulk load",
+          "SingleStore to Parquet",
+          "Parquet to MinIO",
+          "FastAPI to REST API and Zeppelin analytics"
+        ],
+        "outcome": "Demonstrated an end-to-end modern data engineering workflow combining object storage, analytical processing, columnar optimization, notebooks, and API delivery.",
+        "metric": {
+          "value": "16.3M+",
+          "label": "records processed",
+          "description": "Chunked ingestion and Parquet optimization over the Discogs dataset"
+        },
+        "primaryCta": {
+          "label": "Explore the REST API Documentation",
           "href": "http://144.91.84.176:8000/docs",
           "external": true
         },
-        {
-          "label": "OpenAPI",
-          "href": "http://144.91.84.176:8000/openapi.json",
-          "external": true
+        "technologies": [
+          "FastAPI",
+          "MinIO",
+          "SingleStore",
+          "Parquet",
+          "Apache Zeppelin",
+          "Docker"
+        ],
+        "links": [
+          {
+            "label": "Swagger",
+            "href": "http://144.91.84.176:8000/docs",
+            "external": true
+          },
+          {
+            "label": "OpenAPI",
+            "href": "http://144.91.84.176:8000/openapi.json",
+            "external": true
+          }
+        ],
+        "visualIdea": "Pipeline diagram showing CSV to MinIO to SingleStore to Parquet to FastAPI to Swagger and Zeppelin.",
+        "diagram": {
+          "type": "data-pipeline",
+          "nodes": ["CSV", "MinIO", "SingleStore", "Parquet", "FastAPI", "Swagger", "Zeppelin"]
         }
-      ],
-      "diagram": {
-        "type": "pipeline",
-        "nodes": ["Dataset", "Parquet", "MinIO", "FastAPI", "Swagger"]
-      }
-    },
-    {
-      "title": "Student Enrollment API",
-      "category": "Academic Backend Systems",
-      "problem": "Student and course enrollment operations need a clear backend contract and maintainable architecture.",
-      "solution": "A Spring Boot REST API built with a simple hexagonal architecture for academic backend workflows.",
-      "metric": {
-        "value": "v1.0.0",
-        "label": "API version"
       },
-      "technologies": [
-        "Spring Boot",
-        "Java",
-        "REST",
-        "OpenAPI",
-        "Hexagonal Architecture"
-      ],
-      "links": [
-        {
-          "label": "Swagger",
+      {
+        "title": "Student Enrollment API",
+        "category": "Enterprise Backend",
+        "problem": "Provide a maintainable backend for managing students and enrollments following modern software architecture principles.",
+        "solution": "Developed a Spring Boot REST API with Hexagonal Architecture, OpenAPI documentation, and deployment-ready configuration for academic management.",
+        "architectureFlow": [
+          "REST Controllers",
+          "Application Services",
+          "Domain",
+          "Ports and Adapters",
+          "Database and Swagger API"
+        ],
+        "outcome": "Demonstrated clean architecture, API-first development, and maintainable enterprise backend practices in a deployed academic system.",
+        "metric": {
+          "value": "OpenAPI",
+          "label": "documented CRUD",
+          "description": "Complete CRUD endpoints documented with Swagger and deployed for public testing"
+        },
+        "primaryCta": {
+          "label": "View the API Documentation",
           "href": "http://144.91.84.176:8084/swagger-ui/index.html",
           "external": true
         },
-        {
-          "label": "API Docs",
-          "href": "http://144.91.84.176:8084/v3/api-docs",
-          "external": true
+        "technologies": [
+          "Spring Boot",
+          "Java",
+          "REST",
+          "OpenAPI",
+          "Hexagonal Architecture"
+        ],
+        "links": [
+          {
+            "label": "Swagger",
+            "href": "http://144.91.84.176:8084/swagger-ui/index.html",
+            "external": true
+          },
+          {
+            "label": "API Docs",
+            "href": "http://144.91.84.176:8084/v3/api-docs",
+            "external": true
+          }
+        ],
+        "visualIdea": "Hexagonal Architecture diagram alongside a Swagger UI preview and project folder structure.",
+        "diagram": {
+          "type": "hexagonal-architecture",
+          "nodes": ["REST Controllers", "Application Services", "Domain", "Ports", "Adapters", "Database", "Swagger"]
         }
-      ],
-      "diagram": {
-        "type": "hexagonal-api",
-        "nodes": ["Client", "Controller", "Use Cases", "Persistence", "OpenAPI"]
       }
-    }
-  ],
-  "systems": [
-    {
-      "name": "JupyterLab",
-      "description": "Notebook environment for data processing and experimentation.",
-      "href": "http://144.91.84.176:8888/lab",
-      "public": false,
-      "tags": ["notebooks", "data", "experimentation"]
-    },
-    {
-      "name": "Zeppelin",
-      "description": "Collaborative notebooks for data exploration.",
-      "href": "http://144.91.84.176:8080/#/",
-      "public": false,
-      "tags": ["notebooks", "data"]
-    },
-    {
-      "name": "Grafana",
-      "description": "Monitoring and observability dashboard.",
-      "href": "http://144.91.84.176:3000/login",
-      "public": false,
-      "tags": ["observability", "monitoring"]
-    },
-    {
-      "name": "MinIO",
-      "description": "Object storage for datasets and parquet assets.",
-      "href": "http://144.91.84.176:9001/",
-      "public": false,
-      "tags": ["storage", "data lake"]
-    },
-    {
-      "name": "SingleStore Studio",
-      "description": "Analytical database studio for operational data exploration.",
-      "href": "http://144.91.84.176:8081/",
-      "public": false,
-      "tags": ["database", "analytics"]
-    },
-    {
-      "name": "Federated Query Layer",
-      "description": "Query layer across SingleStore, PostgreSQL, Oracle, MongoDB, and Trino.",
-      "href": null,
-      "public": false,
-      "tags": ["federation", "databases", "query engine"]
-    }
-  ],
-  "technologyGroups": [
-    {
-      "label": "Frontend",
-      "items": [
-        {
-          "name": "React",
-          "description": "Interface engineering",
-          "icon": "SiReact"
-        },
-        {
-          "name": "Next.js",
-          "description": "App Router and web delivery",
-          "icon": "SiNextdotjs"
-        },
-        {
-          "name": "Astro",
-          "description": "Content-focused web experiences",
-          "icon": "SiAstro"
-        }
-      ]
-    },
-    {
-      "label": "Backend",
-      "items": [
-        {
-          "name": "FastAPI",
-          "description": "Python services",
-          "icon": "SiFastapi"
-        },
-        {
-          "name": "Spring Boot",
-          "description": "Enterprise Java services",
-          "icon": "SiSpringboot"
-        },
-        {
-          "name": "Nest.js",
-          "description": "Structured Node.js backends",
-          "icon": "SiNestjs"
-        },
-        {
-          "name": "Node.js",
-          "description": "Runtime and tooling",
-          "icon": "SiNodedotjs"
-        }
-      ]
-    },
-    {
-      "label": "AI",
-      "items": [
-        {
-          "name": "OpenAI",
-          "description": "Frontier model capabilities",
-          "icon": "SiOpenai"
-        },
-        {
-          "name": "Anthropic",
-          "description": "Claude model family",
-          "icon": "SiAnthropic"
-        },
-        {
-          "name": "LangChain",
-          "description": "Agent and retrieval composition",
-          "icon": "SiLangchain"
-        },
-        {
-          "name": "LlamaIndex",
-          "description": "Retrieval workflows",
-          "icon": "SiLlamaindex"
-        },
-        {
-          "name": "PyTorch",
-          "description": "Research and model experimentation",
-          "icon": "SiPytorch"
-        }
-      ]
-    },
-    {
-      "label": "Data",
-      "items": [
-        {
-          "name": "PostgreSQL",
-          "description": "Relational and vector-ready data",
-          "icon": "SiPostgresql"
-        },
-        {
-          "name": "MongoDB",
-          "description": "Document-oriented storage",
-          "icon": "SiMongodb"
-        },
-        {
-          "name": "Oracle",
-          "description": "Enterprise databases",
-          "icon": "SiOracle"
-        },
-        {
-          "name": "SingleStore",
-          "description": "Operational analytics",
-          "icon": "SiSinglestore"
-        },
-        {
-          "name": "Databricks",
-          "description": "Lakehouse and data science workflows",
-          "icon": "SiDatabricks"
-        },
-        {
-          "name": "Trino",
-          "description": "Federated SQL",
-          "icon": "SiTrino"
-        }
-      ]
-    },
-    {
-      "label": "Cloud & Infrastructure",
-      "items": [
-        {
-          "name": "Azure",
-          "description": "Cloud AI and model hosting",
-          "icon": "SiMicrosoftazure"
-        },
-        {
-          "name": "Docker",
-          "description": "Portable runtimes",
-          "icon": "SiDocker"
-        },
-        {
-          "name": "Linux",
-          "description": "Server operations",
-          "icon": "SiLinux"
-        },
-        {
-          "name": "GitHub",
-          "description": "Source of truth",
-          "icon": "SiGithub"
-        }
-      ]
-    },
-    {
-      "label": "Design & Automation",
-      "items": [
-        {
-          "name": "Figma",
-          "description": "Interface design",
-          "icon": "SiFigma"
-        },
-        {
-          "name": "n8n",
-          "description": "Workflow automation",
-          "icon": "SiN8N"
-        }
-      ]
-    }
-  ],
+    ]
+  },
+  "systems": {
+    "id": "systems",
+    "title": "Lab systems in operation",
+    "description": "Internal services and platforms that support experimentation, data processing, observability, object storage, and query federation.",
+    "items": [
+      {
+        "name": "JupyterLab",
+        "description": "Notebook environment for data processing and experimentation.",
+        "href": "http://144.91.84.176:8888/lab",
+        "public": false,
+        "tags": ["notebooks", "data", "experimentation"]
+      },
+      {
+        "name": "Zeppelin",
+        "description": "Collaborative notebooks for data exploration.",
+        "href": "http://144.91.84.176:8080/#/",
+        "public": false,
+        "tags": ["notebooks", "data"]
+      },
+      {
+        "name": "Grafana",
+        "description": "Monitoring and observability dashboard.",
+        "href": "http://144.91.84.176:3000/login",
+        "public": false,
+        "tags": ["observability", "monitoring"]
+      },
+      {
+        "name": "MinIO",
+        "description": "Object storage for datasets and parquet assets.",
+        "href": "http://144.91.84.176:9001/",
+        "public": false,
+        "tags": ["storage", "data lake"]
+      },
+      {
+        "name": "SingleStore Studio",
+        "description": "Analytical database studio for operational data exploration.",
+        "href": "http://144.91.84.176:8081/",
+        "public": false,
+        "tags": ["database", "analytics"]
+      },
+      {
+        "name": "Federated Query Layer",
+        "description": "Query layer across SingleStore, PostgreSQL, Oracle, MongoDB, and Trino.",
+        "href": null,
+        "public": false,
+        "tags": ["federation", "databases", "query engine"]
+      }
+    ]
+  },
+  "technologies": {
+    "id": "stack",
+    "eyebrow": "Technology",
+    "title": "The stack we reach for when building AI systems.",
+    "description": "A focused set of tools across AI engineering, data platforms, backend systems, cloud infrastructure, and product interfaces.",
+    "categories": [
+      "Frontend",
+      "Backend",
+      "AI",
+      "Data",
+      "Cloud & Infrastructure",
+      "Design & Automation"
+    ],
+    "items": [
+      {
+        "name": "React",
+        "category": "Frontend",
+        "description": "Interface engineering",
+        "icon": "SiReact"
+      },
+      {
+        "name": "Next.js",
+        "category": "Frontend",
+        "description": "App Router and web delivery",
+        "icon": "SiNextdotjs"
+      },
+      {
+        "name": "Astro",
+        "category": "Frontend",
+        "description": "Content-focused web experiences",
+        "icon": "SiAstro"
+      },
+      {
+        "name": "FastAPI",
+        "category": "Backend",
+        "description": "Python services for data and AI APIs",
+        "icon": "SiFastapi"
+      },
+      {
+        "name": "Spring Boot",
+        "category": "Backend",
+        "description": "Enterprise Java services",
+        "icon": "SiSpringboot"
+      },
+      {
+        "name": "Nest.js",
+        "category": "Backend",
+        "description": "Structured Node.js backends",
+        "icon": "SiNestjs"
+      },
+      {
+        "name": "Node.js",
+        "category": "Backend",
+        "description": "Runtime and tooling",
+        "icon": "SiNodedotjs"
+      },
+      {
+        "name": "OpenAI",
+        "category": "AI",
+        "description": "Frontier model capabilities through managed access",
+        "icon": "SiOpenai"
+      },
+      {
+        "name": "Anthropic",
+        "category": "AI",
+        "description": "Claude model family",
+        "icon": "SiAnthropic"
+      },
+      {
+        "name": "LangChain",
+        "category": "AI",
+        "description": "Agent and retrieval composition",
+        "icon": "SiLangchain"
+      },
+      {
+        "name": "LlamaIndex",
+        "category": "AI",
+        "description": "Retrieval workflows",
+        "icon": "SiLlamaindex"
+      },
+      {
+        "name": "PyTorch",
+        "category": "AI",
+        "description": "Research and model experimentation",
+        "icon": "SiPytorch"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Data",
+        "description": "Relational and vector-ready data",
+        "icon": "SiPostgresql"
+      },
+      {
+        "name": "MongoDB",
+        "category": "Data",
+        "description": "Document-oriented storage",
+        "icon": "SiMongodb"
+      },
+      {
+        "name": "Oracle",
+        "category": "Data",
+        "description": "Enterprise databases",
+        "icon": "SiOracle"
+      },
+      {
+        "name": "SingleStore",
+        "category": "Data",
+        "description": "Operational analytics",
+        "icon": "SiSinglestore"
+      },
+      {
+        "name": "Databricks",
+        "category": "Data",
+        "description": "Lakehouse and data science workflows",
+        "icon": "SiDatabricks"
+      },
+      {
+        "name": "Trino",
+        "category": "Data",
+        "description": "Federated SQL",
+        "icon": "SiTrino"
+      },
+      {
+        "name": "Azure",
+        "category": "Cloud & Infrastructure",
+        "description": "Cloud AI and model hosting",
+        "icon": "SiMicrosoftazure"
+      },
+      {
+        "name": "Docker",
+        "category": "Cloud & Infrastructure",
+        "description": "Portable runtimes",
+        "icon": "SiDocker"
+      },
+      {
+        "name": "Linux",
+        "category": "Cloud & Infrastructure",
+        "description": "Server operations",
+        "icon": "SiLinux"
+      },
+      {
+        "name": "GitHub",
+        "category": "Cloud & Infrastructure",
+        "description": "Source of truth",
+        "icon": "SiGithub"
+      },
+      {
+        "name": "Figma",
+        "category": "Design & Automation",
+        "description": "Interface design",
+        "icon": "SiFigma"
+      },
+      {
+        "name": "n8n",
+        "category": "Design & Automation",
+        "description": "Workflow automation",
+        "icon": "SiN8N"
+      }
+    ]
+  },
   "contact": {
     "id": "contact",
     "eyebrow": "Get in touch",
