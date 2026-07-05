@@ -1,9 +1,21 @@
-import { Button } from '@/components/ui/button';
+import { SiteNavbar } from "@/components/layout";
+import { Button } from "@/components/ui/button";
+import { getContent } from "@/lib/content";
 
-export default function Home() {
+export default async function Home() {
+  const content = getContent();
+
   return (
     <main className="min-h-dvh bg-background text-foreground">
-      <section className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col items-center justify-center px-6 text-center">
+      <SiteNavbar
+        commandHint={content.hero.commandHint}
+        navigation={content.navigation}
+        siteName={content.site.name}
+      />
+      <section
+        className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col items-center justify-center px-6 text-center"
+        id="hero"
+      >
         <p className="text-sm font-medium uppercase tracking-[0.24em] text-muted-foreground">
           IAgent Crew
         </p>
