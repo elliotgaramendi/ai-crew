@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useSyncExternalStore } from "react";
 import type { Group, Points } from "three";
 import { AdditiveBlending } from "three";
 
@@ -27,39 +27,50 @@ const connectionPairs = [
 ] as const;
 
 export function HeroNeuralScene() {
+  const isMobile = useMediaQuery("(max-width: 767px)");
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+
   return (
     <div className="h-full w-full" data-testid="hero-neural-scene">
       <Canvas
         camera={{ position: [0, 0, 6.5], fov: 45 }}
         dpr={[1, 1.5]}
         fallback={<HeroSceneFallback />}
+        frameloop={reducedMotion ? "demand" : "always"}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.9} />
         <pointLight color="#7dd3fc" intensity={9} position={[-3, 3, 4]} />
         <pointLight color="#5eead4" intensity={6} position={[3, -2, 3]} />
-        <SceneRig />
+        <SceneRig isMobile={isMobile} reducedMotion={reducedMotion} />
       </Canvas>
     </div>
   );
 }
 
-function SceneRig() {
+function SceneRig({
+  isMobile,
+  reducedMotion,
+}: {
+  isMobile: boolean;
+  reducedMotion: boolean;
+}) {
   const groupRef = useRef<Group>(null);
+  const elapsedRef = useRef(0);
 
-  useFrame(({ clock, pointer }) => {
-    if (!groupRef.current) {
+  useFrame(({ pointer }, delta) => {
+    if (!groupRef.current || reducedMotion) {
       return;
     }
 
-    const elapsedTime = clock.getElapsedTime();
-    groupRef.current.rotation.y = elapsedTime * 0.08 + pointer.x * 0.12;
+    elapsedRef.current += delta;
+    groupRef.current.rotation.y = elapsedRef.current * 0.08 + pointer.x * 0.12;
     groupRef.current.rotation.x = pointer.y * 0.08;
   });
 
   return (
-    <group ref={groupRef}>
-      <ParticleField />
+    <group ref={groupRef} scale={isMobile ? 0.82 : 1}>
+      <ParticleField count={isMobile ? 54 : 95} reducedMotion={reducedMotion} />
       <NeuralSphere />
       <OrbitalTorus />
       <NeuralNetwork />
@@ -117,10 +128,18 @@ function NeuralNetwork() {
   );
 }
 
-function ParticleField() {
+function ParticleField({
+  count,
+  reducedMotion,
+}: {
+  count: number;
+  reducedMotion: boolean;
+}) {
   const pointsRef = useRef<Points>(null);
+  const elapsedRef = useRef(0);
   const positions = useMemo(() => {
-    const particles = Array.from({ length: 95 }, (_, index) => {
+    const particles = Array.from({ length: count }, (_, index) => {
+      // Golden-angle distribution keeps particles organic without random layout shifts.
       const angle = index * 2.399963229728653;
       const radius = 1.2 + (index % 18) * 0.18;
       const x = Math.cos(angle) * radius;
@@ -131,14 +150,15 @@ function ParticleField() {
     }).flat();
 
     return new Float32Array(particles);
-  }, []);
+  }, [count]);
 
-  useFrame(({ clock }) => {
-    if (!pointsRef.current) {
+  useFrame((_, delta) => {
+    if (!pointsRef.current || reducedMotion) {
       return;
     }
 
-    pointsRef.current.rotation.z = clock.getElapsedTime() * 0.025;
+    elapsedRef.current += delta;
+    pointsRef.current.rotation.z = elapsedRef.current * 0.025;
   });
 
   return (
@@ -161,5 +181,18 @@ function ParticleField() {
 function HeroSceneFallback() {
   return (
     <div className="h-full w-full bg-[radial-gradient(circle_at_35%_50%,color-mix(in_oklch,var(--brand)_18%,transparent),transparent_34%),radial-gradient(circle_at_70%_50%,color-mix(in_oklch,var(--brand-2)_14%,transparent),transparent_30%)]" />
+  );
+}
+
+function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      const mediaQuery = window.matchMedia(query);
+      mediaQuery.addEventListener("change", onStoreChange);
+
+      return () => mediaQuery.removeEventListener("change", onStoreChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
   );
 }

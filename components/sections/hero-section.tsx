@@ -30,28 +30,28 @@ export function HeroSection({ hero, stats }: HeroSectionProps) {
       </div>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,var(--background)_94%)]" />
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-center pt-20">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-center pb-5 pt-20">
         {hero.eyebrow ? (
-          <p className="inline-flex items-center gap-2 rounded-full border border-surface-border bg-surface-glass px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground shadow-ai-glass backdrop-blur-xl">
+          <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-surface-border bg-surface-glass px-3 py-2 font-mono text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted-foreground shadow-ai-glass backdrop-blur-xl sm:px-4 sm:text-xs sm:tracking-[0.22em]">
             <span className="size-2 rounded-full bg-brand shadow-[0_0_18px_var(--brand)]" />
             {hero.eyebrow}
           </p>
         ) : null}
 
         <h1
-          className="mt-6 max-w-6xl text-balance font-heading text-5xl font-semibold tracking-tight text-foreground sm:text-7xl lg:text-8xl"
+          className="mt-4 max-w-6xl text-balance font-heading text-3xl font-semibold leading-[0.98] tracking-tight text-foreground sm:mt-6 sm:text-7xl sm:leading-none lg:text-8xl"
           id="hero-title"
         >
           {hero.title}
         </h1>
 
         {hero.description ? (
-          <p className="mt-6 max-w-3xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
+          <p className="mt-4 max-w-3xl text-pretty text-sm leading-5 text-muted-foreground sm:mt-6 sm:text-lg sm:leading-7">
             {hero.description}
           </p>
         ) : null}
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3">
           {actions.map((action, index) => (
             <a
               className={cn(
@@ -59,7 +59,7 @@ export function HeroSection({ hero, stats }: HeroSectionProps) {
                   size: "lg",
                   variant: index === 0 ? "default" : "outline",
                 }),
-                "h-11 rounded-full px-5 text-sm",
+                "h-9 rounded-full px-4 text-xs sm:h-11 sm:px-5 sm:text-sm",
               )}
               href={action.href ?? undefined}
               key={`${action.label}-${action.href}`}
@@ -70,7 +70,7 @@ export function HeroSection({ hero, stats }: HeroSectionProps) {
           ))}
 
           {hero.commandHint ? (
-            <span className="inline-flex h-11 items-center gap-2 rounded-full border border-dashed border-surface-border bg-surface-glass px-4 font-mono text-xs text-muted-foreground backdrop-blur-xl">
+            <span className="hidden h-11 items-center gap-2 rounded-full border border-dashed border-surface-border bg-surface-glass px-4 font-mono text-xs text-muted-foreground backdrop-blur-xl sm:inline-flex">
               <Command aria-hidden="true" className="size-3.5" />
               {hero.commandHint}
             </span>
@@ -78,23 +78,25 @@ export function HeroSection({ hero, stats }: HeroSectionProps) {
         </div>
 
         {stats.length > 0 ? (
-          <dl className="mt-14 grid w-full max-w-5xl grid-cols-2 gap-2 rounded-3xl border border-surface-border bg-surface-glass p-3 text-left shadow-ai-glass backdrop-blur-xl sm:grid-cols-4">
+          <dl className="mt-5 grid w-full max-w-5xl grid-cols-4 gap-1 rounded-2xl border border-surface-border bg-surface-glass p-1.5 text-center shadow-ai-glass backdrop-blur-xl sm:mt-14 sm:gap-2 sm:rounded-3xl sm:p-3 sm:text-left">
             {stats.map((stat, index) => {
               const StatIcon = statIcons[index % statIcons.length];
 
               return (
                 <div
-                  className="flex min-h-24 items-center gap-3 rounded-2xl px-3 py-4 sm:px-4"
+                  className="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 sm:min-h-24 sm:flex-row sm:justify-start sm:gap-3 sm:rounded-2xl sm:px-4 sm:py-4"
                   key={`${stat.label}-${stat.value}`}
                 >
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface-elevated text-brand">
+                  <div className="hidden size-10 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface-elevated text-brand sm:flex">
                     <StatIcon aria-hidden="true" className="size-4" />
                   </div>
                   <div>
-                    <dt className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">
-                      {stat.label}
+                    <dt className="truncate font-mono text-[0.5rem] uppercase tracking-[0.08em] text-muted-foreground sm:text-[0.68rem] sm:tracking-[0.18em]">
+                      <span className="block max-w-16 truncate sm:max-w-none">
+                        {stat.label}
+                      </span>
                     </dt>
-                    <dd className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
+                    <dd className="text-base font-semibold tracking-tight text-foreground sm:mt-1 sm:text-2xl">
                       {stat.value}
                     </dd>
                   </div>
