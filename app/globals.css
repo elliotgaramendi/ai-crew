@@ -237,34 +237,47 @@
   }
 }
 
+@property --length {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 @layer components {
   .scroll-progress {
+    --initial-length: 0px;
+    --final-length: 100vw;
+    --length: var(--initial-length);
+
     pointer-events: none;
     position: fixed;
-    inset-inline: 0;
+    inset-inline-start: 0;
     top: 0;
     z-index: 60;
+    width: var(--length);
+    max-width: 100%;
     height: 0.125rem;
-    transform: scaleX(0);
-    transform-origin: left;
     background-image: var(--progress-gradient);
     box-shadow: 0 0 24px color-mix(in oklch, var(--brand) 42%, transparent);
   }
 
   @supports (animation-timeline: scroll()) {
     .scroll-progress {
-      animation: ai-scroll-progress linear both;
-      animation-timeline: scroll();
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-name: ai-change-length;
+      animation-timeline: scroll(root block);
+      animation-timing-function: linear;
     }
   }
 }
 
-@keyframes ai-scroll-progress {
+@keyframes ai-change-length {
   from {
-    transform: scaleX(0);
+    --length: var(--initial-length);
   }
 
   to {
-    transform: scaleX(1);
+    --length: var(--final-length);
   }
 }
