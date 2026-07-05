@@ -1,4 +1,5 @@
-import { CommandPaletteProvider, SiteNavbar } from "@/components/layout";
+import { CommandPaletteProvider } from "@/components/command";
+import { SiteNavbar } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { createCommandGroups } from "@/lib/content/command-actions";
 import { getContent } from "@/lib/content";

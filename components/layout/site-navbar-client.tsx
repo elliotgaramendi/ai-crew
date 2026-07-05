@@ -3,8 +3,8 @@
 import { Command, Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 
+import { useCommandPalette } from "@/components/command";
 import { Button } from "@/components/ui/button";
-import { useCommandPalette } from "@/components/layout/command-palette";
 import { cn } from "@/lib/utils";
 
 type NavigationItem = {
