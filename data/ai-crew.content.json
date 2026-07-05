@@ -1,0 +1,561 @@
+{
+  "locale": "en",
+  "availableLocales": ["en", "es"],
+  "site": {
+    "name": "AI Crew",
+    "shortName": "AI Crew",
+    "description": "An AI Engineering crew building intelligent systems with reason, purpose, and real-world value.",
+    "url": "https://example.com",
+    "location": "Lima, Peru",
+    "institution": {
+      "program": "Master's in Artificial Intelligence",
+      "university": "Universidad Nacional Mayor de San Marcos"
+    }
+  },
+  "seo": {
+    "title": "AI Crew - Intelligent Systems Lab",
+    "description": "AI Crew builds intelligent systems, data platforms, agentic workflows, and production-grade AI applications from Lima, Peru.",
+    "keywords": [
+      "AI Engineering",
+      "Artificial Intelligence",
+      "Agentic Systems",
+      "Data Platforms",
+      "Retrieval Augmentation",
+      "Lima",
+      "UNMSM"
+    ],
+    "image": null
+  },
+  "navigation": [
+    {
+      "label": "Crew",
+      "sectionId": "crew",
+      "href": "#crew"
+    },
+    {
+      "label": "DNA",
+      "sectionId": "dna",
+      "href": "#dna"
+    },
+    {
+      "label": "Research",
+      "sectionId": "research",
+      "href": "#research"
+    },
+    {
+      "label": "Projects",
+      "sectionId": "projects",
+      "href": "#projects"
+    },
+    {
+      "label": "Stack",
+      "sectionId": "stack",
+      "href": "#stack"
+    },
+    {
+      "label": "Contact",
+      "sectionId": "contact",
+      "href": "#contact"
+    }
+  ],
+  "hero": {
+    "id": "hero",
+    "eyebrow": "AI Engineering Laboratory - 2026",
+    "title": "We build intelligent systems with reason, purpose, and real-world value.",
+    "description": "A crew of AI master's candidates developing, researching, and designing intelligent systems, agents, retrieval workflows, context engines, and frontier-level AI solutions from Lima.",
+    "actions": [
+      {
+        "label": "Meet the crew",
+        "href": "#crew"
+      },
+      {
+        "label": "See our projects",
+        "href": "#projects"
+      }
+    ],
+    "commandHint": "⌘ K to jump anywhere",
+    "visual": {
+      "type": "three-neural-lab",
+      "fallbackLabel": "AI Crew neural systems visualization"
+    }
+  },
+  "stats": [
+    {
+      "label": "Engineers",
+      "value": "4",
+      "description": "AI-focused builders and researchers"
+    },
+    {
+      "label": "Systems in production",
+      "value": "8+",
+      "description": "Platforms, APIs, databases, and data tools"
+    },
+    {
+      "label": "Research threads",
+      "value": "7",
+      "description": "Open technical and academic explorations"
+    },
+    {
+      "label": "Years combined",
+      "value": "24+",
+      "description": "Combined engineering and technology experience"
+    }
+  ],
+  "crew": [
+    {
+      "name": "Elliot Garamendi",
+      "initials": "EG",
+      "role": "AI Engineer",
+      "specialty": "Knowledge systems, frontend, and teaching",
+      "description": "Software developer specialized in React, Nest.js, Python, Azure, and the integration of frontier models and agents. Focused on user experience, performance, quality, architecture, continuous research, and teaching.",
+      "avatar": "https://i.postimg.cc/Y9RgrNNQ/elliotgaramendi-suit.webp",
+      "accent": "#23B5E8",
+      "yearsExperience": 5,
+      "tech": ["React", "Nest.js", "Python", "Azure", "OpenAI"],
+      "currentFocus": "Master's in Artificial Intelligence",
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/elliotgaramendi/",
+          "external": true
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/elliotgaramendi/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "name": "Antony Piña",
+      "initials": "AP",
+      "role": "AI Software Engineer",
+      "specialty": "Software development and artificial intelligence",
+      "description": "Systems engineer oriented toward software solutions and artificial intelligence research. Focused on technological innovation, software architecture, and scalable applications with strong analytical and collaborative skills.",
+      "avatar": "https://placehold.co/400x400/F9A8D4/FFFFFF?text=AP",
+      "accent": "#EC4899",
+      "yearsExperience": 8,
+      "tech": ["Python", "React", "AI", "APIs", "PostgreSQL"],
+      "currentFocus": "Applied Artificial Intelligence",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/antony-percy-pi%C3%B1a-silva-74267189/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "name": "Richar Quispe",
+      "initials": "RQ",
+      "role": "AI & Electronic Security Project Manager",
+      "specialty": "Electronic security, telecommunications, and artificial intelligence",
+      "description": "Software engineer with a management-driven perspective, specialized in electronic security, access control, and artificial intelligence. Leads critical infrastructure, telecommunications, and enterprise solutions aligned with technology, scalability, and business goals.",
+      "avatar": "https://placehold.co/400x400/86EFAC/FFFFFF?text=RQ",
+      "accent": "#22C55E",
+      "yearsExperience": 10,
+      "tech": ["AI", "ERP", "CRM", "Networking", "Fiber Optics"],
+      "currentFocus": "AI-powered Security Systems",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/richar-quispe-curampa-a4983b41a/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "name": "Roberto Varillas",
+      "initials": "RV",
+      "role": "Database & AI Engineer",
+      "specialty": "Databases, optimization, and artificial intelligence",
+      "description": "Systems engineer specialized in databases, information analysis, and process optimization. Currently building solutions with PostgreSQL, Oracle, and artificial intelligence, combining analytical thinking, innovation, and continuous improvement.",
+      "avatar": "https://placehold.co/400x400/C4B5FD/FFFFFF?text=RV",
+      "accent": "#8B5CF6",
+      "yearsExperience": 1,
+      "tech": ["PostgreSQL", "Oracle", "Python", "SQL", "AI"],
+      "currentFocus": "Intelligent Data Platforms",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/ralonsovq/",
+          "external": true
+        }
+      ]
+    }
+  ],
+  "dna": {
+    "id": "dna",
+    "eyebrow": "Engineering DNA",
+    "title": "How we operate when nobody is watching.",
+    "description": "Principles that keep the crew aligned across code, research, infrastructure, and learning.",
+    "quote": "Prototype fast. Measure honestly. Share what compounds.",
+    "principles": [
+      {
+        "label": "Build",
+        "description": "We turn ideas into working systems, then harden them through real usage."
+      },
+      {
+        "label": "Learn",
+        "description": "We study papers, systems, failures, and tools until the idea becomes operational knowledge."
+      },
+      {
+        "label": "Research",
+        "description": "We treat experiments, benchmarks, and technical writing as part of the product."
+      },
+      {
+        "label": "Share",
+        "description": "We document the path so the next builder starts from a higher floor."
+      },
+      {
+        "label": "Operate",
+        "description": "We care about infrastructure, observability, reliability, and the practical details that make AI useful."
+      }
+    ]
+  },
+  "research": {
+    "id": "research",
+    "eyebrow": "Research",
+    "title": "Where we spend our curiosity budget.",
+    "description": "A map of the systems, data workflows, and AI engineering questions currently open in the lab.",
+    "threads": [
+      "Agentic Systems",
+      "Retrieval Augmentation",
+      "Evaluation Loops",
+      "Knowledge Graphs",
+      "Orchestration",
+      "Distillation",
+      "Multimodal",
+      "Safety & Alignment"
+    ],
+    "documents": [
+      {
+        "title": "VPS, MinIO and Jupyter for Data Processing",
+        "href": "https://docs.google.com/document/d/1mIjn5ohfnOgC3fyF4POr3KNU3aYly2Ukociwd0qfN5Y/edit?usp=sharing",
+        "type": "technical-document"
+      },
+      {
+        "title": "Processing 45 Million Records",
+        "href": "https://docs.google.com/document/d/1mE4RAj6XJYFlgoAFcHLTCS7--HCKr016gkos7zBahUA/edit?usp=sharing",
+        "type": "technical-document"
+      },
+      {
+        "title": "Federated Query: Oracle, MongoDB and Trino",
+        "href": "https://docs.google.com/document/d/1cjIJb6WjY8TzoAAOnD2shXbNSm6ylIMw8x0WT3ePAh4/edit?usp=sharing",
+        "type": "technical-document"
+      },
+      {
+        "title": "Agent-assisted Spring Boot Backend Development",
+        "href": "https://docs.google.com/document/d/1cr_7-cOgz81Laeo9XTkGdeJ1oFnNuuRQReiQgihUkVE/edit?usp=sharing",
+        "type": "technical-document"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Data volume",
+        "value": "45M+",
+        "description": "Records processed in lab workflows"
+      },
+      {
+        "label": "Federated engines",
+        "value": "3+",
+        "description": "Oracle, MongoDB, Trino and more"
+      },
+      {
+        "label": "Open documents",
+        "value": "4",
+        "description": "Technical write-ups and lab notes"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Discogs Data API",
+      "category": "AI Data Applications",
+      "problem": "Music release data needs fast exploration across genres, countries, and artists.",
+      "solution": "A FastAPI service over a Discogs dataset pipeline using MinIO, Parquet, Docker, and Uvicorn.",
+      "metric": {
+        "value": "OAS 3.1",
+        "label": "API contract"
+      },
+      "technologies": ["FastAPI", "Uvicorn", "MinIO", "Parquet", "Docker"],
+      "links": [
+        {
+          "label": "Swagger",
+          "href": "http://144.91.84.176:8000/docs",
+          "external": true
+        },
+        {
+          "label": "OpenAPI",
+          "href": "http://144.91.84.176:8000/openapi.json",
+          "external": true
+        }
+      ],
+      "diagram": {
+        "type": "pipeline",
+        "nodes": ["Dataset", "Parquet", "MinIO", "FastAPI", "Swagger"]
+      }
+    },
+    {
+      "title": "Student Enrollment API",
+      "category": "Academic Backend Systems",
+      "problem": "Student and course enrollment operations need a clear backend contract and maintainable architecture.",
+      "solution": "A Spring Boot REST API built with a simple hexagonal architecture for academic backend workflows.",
+      "metric": {
+        "value": "v1.0.0",
+        "label": "API version"
+      },
+      "technologies": [
+        "Spring Boot",
+        "Java",
+        "REST",
+        "OpenAPI",
+        "Hexagonal Architecture"
+      ],
+      "links": [
+        {
+          "label": "Swagger",
+          "href": "http://144.91.84.176:8084/swagger-ui/index.html",
+          "external": true
+        },
+        {
+          "label": "API Docs",
+          "href": "http://144.91.84.176:8084/v3/api-docs",
+          "external": true
+        }
+      ],
+      "diagram": {
+        "type": "hexagonal-api",
+        "nodes": ["Client", "Controller", "Use Cases", "Persistence", "OpenAPI"]
+      }
+    }
+  ],
+  "systems": [
+    {
+      "name": "JupyterLab",
+      "description": "Notebook environment for data processing and experimentation.",
+      "href": "http://144.91.84.176:8888/lab",
+      "public": false,
+      "tags": ["notebooks", "data", "experimentation"]
+    },
+    {
+      "name": "Zeppelin",
+      "description": "Collaborative notebooks for data exploration.",
+      "href": "http://144.91.84.176:8080/#/",
+      "public": false,
+      "tags": ["notebooks", "data"]
+    },
+    {
+      "name": "Grafana",
+      "description": "Monitoring and observability dashboard.",
+      "href": "http://144.91.84.176:3000/login",
+      "public": false,
+      "tags": ["observability", "monitoring"]
+    },
+    {
+      "name": "MinIO",
+      "description": "Object storage for datasets and parquet assets.",
+      "href": "http://144.91.84.176:9001/",
+      "public": false,
+      "tags": ["storage", "data lake"]
+    },
+    {
+      "name": "SingleStore Studio",
+      "description": "Analytical database studio for operational data exploration.",
+      "href": "http://144.91.84.176:8081/",
+      "public": false,
+      "tags": ["database", "analytics"]
+    },
+    {
+      "name": "Federated Query Layer",
+      "description": "Query layer across SingleStore, PostgreSQL, Oracle, MongoDB, and Trino.",
+      "href": null,
+      "public": false,
+      "tags": ["federation", "databases", "query engine"]
+    }
+  ],
+  "technologyGroups": [
+    {
+      "label": "Frontend",
+      "items": [
+        {
+          "name": "React",
+          "description": "Interface engineering",
+          "icon": "SiReact"
+        },
+        {
+          "name": "Next.js",
+          "description": "App Router and web delivery",
+          "icon": "SiNextdotjs"
+        },
+        {
+          "name": "Astro",
+          "description": "Content-focused web experiences",
+          "icon": "SiAstro"
+        }
+      ]
+    },
+    {
+      "label": "Backend",
+      "items": [
+        {
+          "name": "FastAPI",
+          "description": "Python services",
+          "icon": "SiFastapi"
+        },
+        {
+          "name": "Spring Boot",
+          "description": "Enterprise Java services",
+          "icon": "SiSpringboot"
+        },
+        {
+          "name": "Nest.js",
+          "description": "Structured Node.js backends",
+          "icon": "SiNestjs"
+        },
+        {
+          "name": "Node.js",
+          "description": "Runtime and tooling",
+          "icon": "SiNodedotjs"
+        }
+      ]
+    },
+    {
+      "label": "AI",
+      "items": [
+        {
+          "name": "OpenAI",
+          "description": "Frontier model capabilities",
+          "icon": "SiOpenai"
+        },
+        {
+          "name": "Anthropic",
+          "description": "Claude model family",
+          "icon": "SiAnthropic"
+        },
+        {
+          "name": "LangChain",
+          "description": "Agent and retrieval composition",
+          "icon": "SiLangchain"
+        },
+        {
+          "name": "LlamaIndex",
+          "description": "Retrieval workflows",
+          "icon": "SiLlamaindex"
+        },
+        {
+          "name": "PyTorch",
+          "description": "Research and model experimentation",
+          "icon": "SiPytorch"
+        }
+      ]
+    },
+    {
+      "label": "Data",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "description": "Relational and vector-ready data",
+          "icon": "SiPostgresql"
+        },
+        {
+          "name": "MongoDB",
+          "description": "Document-oriented storage",
+          "icon": "SiMongodb"
+        },
+        {
+          "name": "Oracle",
+          "description": "Enterprise databases",
+          "icon": "SiOracle"
+        },
+        {
+          "name": "SingleStore",
+          "description": "Operational analytics",
+          "icon": "SiSinglestore"
+        },
+        {
+          "name": "Databricks",
+          "description": "Lakehouse and data science workflows",
+          "icon": "SiDatabricks"
+        },
+        {
+          "name": "Trino",
+          "description": "Federated SQL",
+          "icon": "SiTrino"
+        }
+      ]
+    },
+    {
+      "label": "Cloud & Infrastructure",
+      "items": [
+        {
+          "name": "Azure",
+          "description": "Cloud AI and model hosting",
+          "icon": "SiMicrosoftazure"
+        },
+        {
+          "name": "Docker",
+          "description": "Portable runtimes",
+          "icon": "SiDocker"
+        },
+        {
+          "name": "Linux",
+          "description": "Server operations",
+          "icon": "SiLinux"
+        },
+        {
+          "name": "GitHub",
+          "description": "Source of truth",
+          "icon": "SiGithub"
+        }
+      ]
+    },
+    {
+      "label": "Design & Automation",
+      "items": [
+        {
+          "name": "Figma",
+          "description": "Interface design",
+          "icon": "SiFigma"
+        },
+        {
+          "name": "n8n",
+          "description": "Workflow automation",
+          "icon": "SiN8N"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "id": "contact",
+    "eyebrow": "Get in touch",
+    "title": "The future is built together.",
+    "description": "If you're working on something serious in AI, reach out.",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/elliotgaramendi/",
+        "external": true
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/elliotgaramendi/",
+        "external": true
+      },
+      {
+        "label": "Email",
+        "href": "mailto:elliotgaramendi@gmail.com",
+        "external": false
+      }
+    ]
+  },
+  "footer": {
+    "brand": "AI Crew",
+    "lines": [
+      "Master's in Artificial Intelligence",
+      "Universidad Nacional Mayor de San Marcos",
+      "Built with intent in Lima, Peru."
+    ],
+    "credits": "© 2026 AI Crew"
+  }
+}
