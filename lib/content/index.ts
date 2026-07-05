@@ -1,3 +1,5 @@
+export { getContent } from "@/lib/content/get-content";
+
 export type {
   LinkTarget,
   NormalizedSiteContent,
