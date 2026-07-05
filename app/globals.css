@@ -236,3 +236,35 @@
     }
   }
 }
+
+@layer components {
+  .scroll-progress {
+    pointer-events: none;
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 60;
+    height: 0.125rem;
+    transform: scaleX(0);
+    transform-origin: left;
+    background-image: var(--progress-gradient);
+    box-shadow: 0 0 24px color-mix(in oklch, var(--brand) 42%, transparent);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: ai-scroll-progress linear both;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+@keyframes ai-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
