@@ -3,6 +3,7 @@
 import { Command, Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 
+import { ThemeToggle } from "@/components/features/theme";
 import { Button } from "@/components/ui/button";
 import { useCommandPalette } from "@/components/features/command";
 import { cn } from "@/lib/utils";
@@ -120,6 +121,8 @@ export function SiteNavbarClient({
               <span>⌘ K</span>
             </Button>
           ) : null}
+
+          <ThemeToggle />
 
           <Button
             aria-controls={menuId}
