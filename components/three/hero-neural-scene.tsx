@@ -6,13 +6,18 @@ import type { Group, Points } from "three";
 import { AdditiveBlending } from "three";
 
 const nodePositions = [
-  [-2.6, 0.4, 0],
-  [-1.6, 1.2, -0.4],
-  [-1.4, -0.8, 0.2],
-  [-0.2, 0.2, 0],
-  [1.1, 1, -0.2],
-  [1.2, -0.9, 0.3],
-  [2.4, 0.3, -0.1],
+  [-2.7, 0.55, 0],
+  [-2.05, 1.25, -0.35],
+  [-1.95, -0.88, 0.2],
+  [-1.05, 0.08, 0.1],
+  [-0.15, 1.05, -0.2],
+  [-0.05, -1.05, 0.28],
+  [0.78, 0.18, 0],
+  [1.42, 1.08, -0.24],
+  [1.55, -0.82, 0.22],
+  [2.3, 0.4, -0.1],
+  [2.82, 1.12, -0.32],
+  [2.9, -0.58, 0.18],
 ] as const;
 
 const connectionPairs = [
@@ -24,6 +29,14 @@ const connectionPairs = [
   [3, 5],
   [4, 6],
   [5, 6],
+  [6, 7],
+  [6, 8],
+  [7, 9],
+  [8, 9],
+  [9, 10],
+  [9, 11],
+  [4, 7],
+  [5, 8],
 ] as const;
 
 export function HeroNeuralScene() {
@@ -40,8 +53,8 @@ export function HeroNeuralScene() {
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.9} />
-        <pointLight color="#7dd3fc" intensity={9} position={[-3, 3, 4]} />
-        <pointLight color="#5eead4" intensity={6} position={[3, -2, 3]} />
+        <pointLight color="#0ea5e9" intensity={9} position={[-3, 3, 4]} />
+        <pointLight color="#14b8a6" intensity={6} position={[3, -2, 3]} />
         <SceneRig isMobile={isMobile} reducedMotion={reducedMotion} />
       </Canvas>
     </div>
@@ -69,34 +82,34 @@ function SceneRig({
   });
 
   return (
-    <group ref={groupRef} scale={isMobile ? 0.82 : 1}>
-      <ParticleField count={isMobile ? 54 : 95} reducedMotion={reducedMotion} />
+    <group ref={groupRef} scale={isMobile ? 0.9 : 1}>
+      <ParticleField count={isMobile ? 72 : 132} reducedMotion={reducedMotion} />
       <NeuralSphere />
       <OrbitalTorus />
-      <NeuralNetwork />
+      <NeuralNetwork isMobile={isMobile} />
     </group>
   );
 }
 
 function NeuralSphere() {
   return (
-    <mesh position={[-1.9, -0.15, 0]} rotation={[0.16, -0.4, 0.08]}>
-      <sphereGeometry args={[1.45, 32, 32]} />
-      <meshBasicMaterial color="#7dd3fc" opacity={0.23} transparent wireframe />
+    <mesh position={[-2.18, -0.18, 0]} rotation={[0.16, -0.4, 0.08]}>
+      <sphereGeometry args={[0.96, 32, 32]} />
+      <meshBasicMaterial color="#0891b2" opacity={0.25} transparent wireframe />
     </mesh>
   );
 }
 
 function OrbitalTorus() {
   return (
-    <mesh position={[-1.9, -0.15, 0]} rotation={[1.34, 0.12, 0.4]}>
-      <torusGeometry args={[1.9, 0.012, 12, 96]} />
-      <meshBasicMaterial color="#c4b5fd" opacity={0.58} transparent />
+    <mesh position={[-2.18, -0.18, 0]} rotation={[1.34, 0.12, 0.4]}>
+      <torusGeometry args={[1.28, 0.012, 12, 96]} />
+      <meshBasicMaterial color="#8b5cf6" opacity={0.46} transparent />
     </mesh>
   );
 }
 
-function NeuralNetwork() {
+function NeuralNetwork({ isMobile }: { isMobile: boolean }) {
   const linePositions = useMemo(() => {
     const points = connectionPairs.flatMap(([from, to]) => [
       ...nodePositions[from],
@@ -107,7 +120,7 @@ function NeuralNetwork() {
   }, []);
 
   return (
-    <group position={[1.15, 0.05, 0]} scale={0.74}>
+    <group position={isMobile ? [-0.2, 0, 0] : [0.42, 0.05, 0]} scale={isMobile ? 0.68 : 0.84}>
       <lineSegments>
         <bufferGeometry>
           <bufferAttribute
@@ -115,13 +128,13 @@ function NeuralNetwork() {
             attach="attributes-position"
           />
         </bufferGeometry>
-        <lineBasicMaterial color="#38bdf8" opacity={0.3} transparent />
+        <lineBasicMaterial color="#0891b2" opacity={0.5} transparent />
       </lineSegments>
 
       {nodePositions.map((position, index) => (
         <mesh key={`${position.join("-")}-${index}`} position={position}>
-          <sphereGeometry args={[index === 3 ? 0.105 : 0.075, 16, 16]} />
-          <meshBasicMaterial color={index === 3 ? "#0284c7" : "#5eead4"} />
+          <sphereGeometry args={[index === 3 || index === 6 || index === 9 ? 0.11 : 0.074, 16, 16]} />
+          <meshBasicMaterial color={index === 3 || index === 6 || index === 9 ? "#0369a1" : "#0f766e"} />
         </mesh>
       ))}
     </group>
@@ -168,9 +181,9 @@ function ParticleField({
       </bufferGeometry>
       <pointsMaterial
         blending={AdditiveBlending}
-        color="#7dd3fc"
-        opacity={0.34}
-        size={0.018}
+        color="#0891b2"
+        opacity={0.38}
+        size={0.02}
         sizeAttenuation
         transparent
       />
