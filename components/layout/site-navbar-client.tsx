@@ -1,6 +1,6 @@
 "use client";
 
-import { Command, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 
 import { ThemeToggle } from "@/components/features/theme";
@@ -117,7 +117,6 @@ export function SiteNavbarClient({
               type="button"
               variant="outline"
             >
-              <Command aria-hidden="true" data-icon="inline-start" />
               <span>⌘ K</span>
             </Button>
           ) : null}
