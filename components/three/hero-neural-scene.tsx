@@ -5,39 +5,13 @@ import { useMemo, useRef, useSyncExternalStore } from "react";
 import type { Group, Points } from "three";
 import { AdditiveBlending } from "three";
 
-const nodePositions = [
-  [-2.7, 0.55, 0],
-  [-2.05, 1.25, -0.35],
-  [-1.95, -0.88, 0.2],
-  [-1.05, 0.08, 0.1],
-  [-0.15, 1.05, -0.2],
-  [-0.05, -1.05, 0.28],
-  [0.78, 0.18, 0],
-  [1.42, 1.08, -0.24],
-  [1.55, -0.82, 0.22],
-  [2.3, 0.4, -0.1],
-  [2.82, 1.12, -0.32],
-  [2.9, -0.58, 0.18],
-] as const;
-
-const connectionPairs = [
-  [0, 1],
-  [0, 2],
-  [1, 3],
-  [2, 3],
-  [3, 4],
-  [3, 5],
-  [4, 6],
-  [5, 6],
-  [6, 7],
-  [6, 8],
-  [7, 9],
-  [8, 9],
-  [9, 10],
-  [9, 11],
-  [4, 7],
-  [5, 8],
-] as const;
+import {
+  connectionPairs,
+  heroSceneColors,
+  heroWorld,
+  hubNodeIndexes,
+  nodePositions,
+} from "@/components/three/hero-neural-scene.config";
 
 export function HeroNeuralScene() {
   const isMobile = useMediaQuery("(max-width: 767px)");
@@ -53,8 +27,16 @@ export function HeroNeuralScene() {
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.9} />
-        <pointLight color="#0ea5e9" intensity={9} position={[-3, 3, 4]} />
-        <pointLight color="#14b8a6" intensity={6} position={[3, -2, 3]} />
+        <pointLight
+          color={heroSceneColors.keyLight}
+          intensity={9}
+          position={[-3, 3, 4]}
+        />
+        <pointLight
+          color={heroSceneColors.fillLight}
+          intensity={6}
+          position={[3, -2, 3]}
+        />
         <SceneRig isMobile={isMobile} reducedMotion={reducedMotion} />
       </Canvas>
     </div>
@@ -86,6 +68,7 @@ function SceneRig({
       <ParticleField count={isMobile ? 72 : 132} reducedMotion={reducedMotion} />
       <NeuralSphere />
       <OrbitalTorus />
+      <OrbitingMoon reducedMotion={reducedMotion} />
       <NeuralNetwork isMobile={isMobile} />
     </group>
   );
@@ -93,19 +76,64 @@ function SceneRig({
 
 function NeuralSphere() {
   return (
-    <mesh position={[-2.18, -0.18, 0]} rotation={[0.16, -0.4, 0.08]}>
-      <sphereGeometry args={[0.96, 32, 32]} />
-      <meshBasicMaterial color="#0891b2" opacity={0.25} transparent wireframe />
+    <mesh position={heroWorld.position} rotation={heroWorld.rotation}>
+      <sphereGeometry args={[heroWorld.radius, 32, 32]} />
+      <meshBasicMaterial
+        color={heroSceneColors.sphere}
+        opacity={0.25}
+        transparent
+        wireframe
+      />
     </mesh>
   );
 }
 
 function OrbitalTorus() {
   return (
-    <mesh position={[-2.18, -0.18, 0]} rotation={[1.34, 0.12, 0.4]}>
-      <torusGeometry args={[1.28, 0.012, 12, 96]} />
-      <meshBasicMaterial color="#8b5cf6" opacity={0.46} transparent />
+    <mesh position={heroWorld.position} rotation={[1.34, 0.12, 0.4]}>
+      <torusGeometry args={[heroWorld.orbitRadius, 0.012, 12, 96]} />
+      <meshBasicMaterial
+        color={heroSceneColors.torus}
+        opacity={0.46}
+        transparent
+      />
     </mesh>
+  );
+}
+
+function OrbitingMoon({ reducedMotion }: { reducedMotion: boolean }) {
+  const moonOrbitRef = useRef<Group>(null);
+  const elapsedRef = useRef(0);
+
+  useFrame((_, delta) => {
+    if (!moonOrbitRef.current || reducedMotion) {
+      return;
+    }
+
+    elapsedRef.current += delta;
+    moonOrbitRef.current.rotation.z = elapsedRef.current * 0.34;
+    moonOrbitRef.current.rotation.y = elapsedRef.current * 0.18;
+  });
+
+  return (
+    <group
+      position={heroWorld.position}
+      ref={moonOrbitRef}
+      rotation={[1.34, 0.12, 0.4]}
+    >
+      <mesh position={[heroWorld.orbitRadius, 0, 0.18]}>
+        <sphereGeometry args={[0.075, 16, 16]} />
+        <meshBasicMaterial color={heroSceneColors.moon} />
+      </mesh>
+      <mesh position={[heroWorld.orbitRadius, 0, 0.18]}>
+        <sphereGeometry args={[0.15, 16, 16]} />
+        <meshBasicMaterial
+          color={heroSceneColors.moonAccent}
+          opacity={0.14}
+          transparent
+        />
+      </mesh>
+    </group>
   );
 }
 
@@ -120,7 +148,11 @@ function NeuralNetwork({ isMobile }: { isMobile: boolean }) {
   }, []);
 
   return (
-    <group position={isMobile ? [-0.2, 0, 0] : [0.42, 0.05, 0]} scale={isMobile ? 0.68 : 0.84}>
+    <group
+      position={isMobile ? [-0.2, 0, 0] : [0.42, 0.05, 0]}
+      rotation={[0.04, -0.24, 0.02]}
+      scale={isMobile ? 0.68 : 0.84}
+    >
       <lineSegments>
         <bufferGeometry>
           <bufferAttribute
@@ -128,13 +160,23 @@ function NeuralNetwork({ isMobile }: { isMobile: boolean }) {
             attach="attributes-position"
           />
         </bufferGeometry>
-        <lineBasicMaterial color="#0891b2" opacity={0.5} transparent />
+        <lineBasicMaterial
+          color={heroSceneColors.networkLine}
+          opacity={0.5}
+          transparent
+        />
       </lineSegments>
 
       {nodePositions.map((position, index) => (
         <mesh key={`${position.join("-")}-${index}`} position={position}>
-          <sphereGeometry args={[index === 3 || index === 6 || index === 9 ? 0.11 : 0.074, 16, 16]} />
-          <meshBasicMaterial color={index === 3 || index === 6 || index === 9 ? "#0369a1" : "#0f766e"} />
+          <sphereGeometry args={[hubNodeIndexes.has(index) ? 0.11 : 0.074, 16, 16]} />
+          <meshBasicMaterial
+            color={
+              hubNodeIndexes.has(index)
+                ? heroSceneColors.nodeHub
+                : heroSceneColors.node
+            }
+          />
         </mesh>
       ))}
     </group>
@@ -181,7 +223,7 @@ function ParticleField({
       </bufferGeometry>
       <pointsMaterial
         blending={AdditiveBlending}
-        color="#0891b2"
+        color={heroSceneColors.particle}
         opacity={0.38}
         size={0.02}
         sizeAttenuation
