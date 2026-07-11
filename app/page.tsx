@@ -1,6 +1,7 @@
 import { SiteNavbar } from "@/components/layout";
 import { CommandPaletteProvider } from "@/components/features/command";
 import { ScrollProgress } from "@/components/features/scroll";
+import { CrewSection } from "@/components/sections/crew-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { createCommandGroups } from "@/lib/content/command-actions";
 import { getContent } from "@/lib/content";
@@ -19,11 +20,7 @@ export default async function Home() {
           siteName={content.site.name}
         />
         <HeroSection hero={content.hero} stats={content.stats.items} />
-        <div
-          aria-hidden="true"
-          className="h-[60dvh]"
-          data-testid="scroll-smoke-space"
-        />
+        <CrewSection crew={content.crew} />
       </main>
     </CommandPaletteProvider>
   );

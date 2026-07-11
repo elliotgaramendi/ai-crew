@@ -9,6 +9,7 @@ type SectionHeaderProps = HTMLAttributes<HTMLDivElement> & {
   description?: string | null;
   align?: "start" | "center";
   titleAs?: "h2" | "h3";
+  titleId?: string;
 };
 
 export function SectionHeader({
@@ -17,6 +18,7 @@ export function SectionHeader({
   description,
   align = "start",
   titleAs,
+  titleId,
   className,
   ...props
 }: SectionHeaderProps) {
@@ -39,7 +41,10 @@ export function SectionHeader({
           {eyebrow}
         </Badge>
       ) : null}
-      <Title className="font-heading text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl lg:text-6xl">
+      <Title
+        className="font-heading text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl lg:text-6xl"
+        id={titleId}
+      >
         {title}
       </Title>
       {description ? (
