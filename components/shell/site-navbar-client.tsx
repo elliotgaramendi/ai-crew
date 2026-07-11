@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { ThemeToggle } from "@/components/features/theme";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 type NavigationItem = {
   label: string;
   href: string;
+  sectionId?: string;
 };
 
 type SiteNavbarClientProps = {
@@ -28,6 +29,8 @@ export function SiteNavbarClient({
   const { openCommandPalette } = useCommandPalette();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
+  const visibleSectionsRef = useRef(new Map<string, number>());
 
   useEffect(() => {
     const updateScrollState = () => {
@@ -39,6 +42,73 @@ export function SiteNavbarClient({
 
     return () => window.removeEventListener("scroll", updateScrollState);
   }, []);
+
+  useEffect(() => {
+    const sectionTargets = navigation
+      .map((item) => ({
+        href: item.href,
+        id: item.sectionId ?? item.href.replace(/^#/, ""),
+      }))
+      .filter((item) => item.href.startsWith("#"));
+
+    if (sectionTargets.length === 0) {
+      return;
+    }
+
+    const updateFromVisibleSections = () => {
+      const [mostVisibleHref] = [...visibleSectionsRef.current.entries()].sort(
+        (first, second) => second[1] - first[1],
+      )[0] ?? [null];
+
+      setActiveHref(mostVisibleHref);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const target = sectionTargets.find(
+            (section) => section.id === entry.target.id,
+          );
+
+          if (!target) {
+            continue;
+          }
+
+          if (entry.isIntersecting) {
+            visibleSectionsRef.current.set(target.href, entry.intersectionRatio);
+          } else {
+            visibleSectionsRef.current.delete(target.href);
+          }
+        }
+
+        updateFromVisibleSections();
+      },
+      {
+        rootMargin: "-24% 0px -58% 0px",
+        threshold: [0.08, 0.2, 0.4, 0.6],
+      },
+    );
+
+    for (const section of sectionTargets) {
+      const element = document.getElementById(section.id);
+
+      if (element) {
+        observer.observe(element);
+      }
+    }
+
+    if (window.location.hash) {
+      const matchingItem = sectionTargets.find(
+        (section) => section.href === window.location.hash,
+      );
+
+      if (matchingItem) {
+        setActiveHref(matchingItem.href);
+      }
+    }
+
+    return () => observer.disconnect();
+  }, [navigation]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -95,14 +165,12 @@ export function SiteNavbarClient({
         >
           <div className="flex flex-col gap-1 border-t border-surface-border pt-2 md:flex-row md:items-center md:border-0 md:p-0">
             {navigation.map((item) => (
-              <a
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground outline-none transition hover:bg-surface-highlight hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 md:rounded-full md:py-1.5"
-                href={item.href}
+              <NavbarLink
+                isActive={activeHref === item.href}
+                item={item}
                 key={item.href}
-                onClick={closeMenu}
-              >
-                {item.label}
-              </a>
+                onNavigate={closeMenu}
+              />
             ))}
           </div>
         </div>
@@ -144,5 +212,30 @@ export function SiteNavbarClient({
         </div>
       </div>
     </nav>
+  );
+}
+
+function NavbarLink({
+  isActive,
+  item,
+  onNavigate,
+}: {
+  isActive: boolean;
+  item: NavigationItem;
+  onNavigate: () => void;
+}) {
+  return (
+    <a
+      aria-current={isActive ? "location" : undefined}
+      className={cn(
+        "rounded-xl border border-transparent px-3 py-2.5 text-sm font-medium text-muted-foreground outline-none transition hover:bg-surface-highlight hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 md:rounded-full md:py-1.5",
+        isActive &&
+          "border-brand/25 bg-surface-highlight text-foreground shadow-[0_10px_34px_color-mix(in_oklch,var(--brand)_14%,transparent)]",
+      )}
+      href={item.href}
+      onClick={onNavigate}
+    >
+      {item.label}
+    </a>
   );
 }
