@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import { AppCard } from "@/components/cards";
+import { AppCard } from "@/components/app";
 import { Badge } from "@/components/ui/badge";
 import {
   CardContent,

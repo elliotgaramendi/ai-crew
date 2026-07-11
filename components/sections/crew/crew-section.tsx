@@ -2,9 +2,8 @@ import { ExternalLink } from "lucide-react";
 import type { CSSProperties } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
-import { AppCard } from "@/components/cards";
-import { AppSection, AppSectionHeader } from "@/components/layout";
-import { CrewAvatar } from "@/components/sections/crew-avatar";
+import { AppCard, AppSection, AppSectionHeader } from "@/components/app";
+import { CrewAvatar } from "@/components/sections/crew/crew-avatar";
 import { Badge } from "@/components/ui/badge";
 import {
   CardContent,

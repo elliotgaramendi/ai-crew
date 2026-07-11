@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-export function GradientText({
+export function AppGradientText({
   className,
   ...props
 }: ComponentPropsWithoutRef<"span">) {

@@ -6,9 +6,12 @@ import {
   Share2,
 } from "lucide-react";
 
-import { AppCard } from "@/components/cards";
-import { AppSection, AppSectionHeader } from "@/components/layout";
-import { IconFrame } from "@/components/visuals";
+import {
+  AppCard,
+  AppIconFrame,
+  AppSection,
+  AppSectionHeader,
+} from "@/components/app";
 import type { SiteContent } from "@/lib/content";
 
 type DnaSectionProps = {
@@ -58,12 +61,12 @@ export function DnaSection({ dna }: DnaSectionProps) {
                 variant="interactive"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <IconFrame
+                  <AppIconFrame
                     className="text-brand transition group-hover/dna:text-brand-2"
                     shape="circle"
                   >
                     <Icon aria-hidden="true" />
-                  </IconFrame>
+                  </AppIconFrame>
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                     Principle {String(index + 1).padStart(2, "0")}
                   </p>

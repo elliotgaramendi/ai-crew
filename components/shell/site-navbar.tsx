@@ -1,4 +1,4 @@
-import { SiteNavbarClient } from "@/components/layout/site-navbar-client";
+import { SiteNavbarClient } from "@/components/shell/site-navbar-client";
 import type { SiteContent } from "@/lib/content";
 
 type SiteNavbarProps = {

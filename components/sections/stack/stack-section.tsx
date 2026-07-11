@@ -1,4 +1,4 @@
-import { AppSection, AppSectionHeader } from "@/components/layout";
+import { AppSection, AppSectionHeader } from "@/components/app";
 import type { SiteContent } from "@/lib/content";
 
 import { StackFilter } from "./stack-filter";

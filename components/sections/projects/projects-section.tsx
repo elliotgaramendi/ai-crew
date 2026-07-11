@@ -1,7 +1,6 @@
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 
-import { AppCard } from "@/components/cards";
-import { AppSection, AppSectionHeader } from "@/components/layout";
+import { AppCard, AppSection, AppSectionHeader } from "@/components/app";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -11,9 +10,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ProjectFlow } from "@/components/visuals";
 import type { SiteContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
+
+import { ProjectFlow } from "./project-flow";
 
 type ProjectsSectionProps = {
   projects: SiteContent["projects"];

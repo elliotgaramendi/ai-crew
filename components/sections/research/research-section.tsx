@@ -1,7 +1,6 @@
 import { ArrowUpRight, FileText } from "lucide-react";
 
-import { AppCard } from "@/components/cards";
-import { AppSection, AppSectionHeader } from "@/components/layout";
+import { AppCard, AppSection, AppSectionHeader } from "@/components/app";
 import { Badge } from "@/components/ui/badge";
 import {
   CardContent,
@@ -9,8 +8,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { AgentPipeline, ResearchMap } from "@/components/visuals";
 import type { SiteContent } from "@/lib/content";
+
+import { AgentPipeline } from "./agent-pipeline";
+import { ResearchMap } from "./research-map";
 
 type ResearchSectionProps = {
   research: SiteContent["research"];

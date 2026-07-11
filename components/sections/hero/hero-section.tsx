@@ -1,6 +1,6 @@
 import { ArrowRight, Cpu, FlaskConical, Network, Users } from "lucide-react";
 
-import { HeroNeuralScene } from "@/components/three/hero-neural-scene";
+import { HeroNeuralScene } from "@/components/sections/hero/hero-neural-scene";
 import { buttonVariants } from "@/components/ui/button";
 import type { SiteContent } from "@/lib/content";
 import { cn } from "@/lib/utils";

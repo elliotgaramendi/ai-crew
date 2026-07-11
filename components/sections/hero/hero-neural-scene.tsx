@@ -11,7 +11,7 @@ import {
   heroWorld,
   hubNodeIndexes,
   nodePositions,
-} from "@/components/three/hero-neural-scene.config";
+} from "@/components/sections/hero/hero-neural-scene.config";
 
 export function HeroNeuralScene() {
   const isMobile = useMediaQuery("(max-width: 767px)");

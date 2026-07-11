@@ -6,11 +6,9 @@ This project uses a practical clean architecture for a single Next.js App Router
 
 - `app/`: route entrypoints, route handlers, metadata, and server-first composition.
 - `components/ui/`: shadcn/ui source components only. Do not add product logic here.
-- `components/layout/`: visual page chrome, navigation, footer, and layout shells.
-- `components/sections/`: top-level page sections.
-- `components/cards/`: reusable visual cards shared by sections.
-- `components/visuals/`: 2D diagrams and non-Three visualizations.
-- `components/three/`: React Three Fiber scenes and client-only 3D helpers.
+- `components/app/`: app-level primitives built on top of shadcn, such as `AppSection`, `AppSectionHeader`, and `AppCard`.
+- `components/shell/`: global page chrome such as navbar and footer.
+- `components/sections/`: top-level page sections. Section-specific cards, diagrams, and client components live inside their section folder.
 - `components/features/`: interactive product features with their own state, hooks, and UI composition.
 - `components/providers/`: global client infrastructure providers.
 - `config/`: stable site configuration and navigation.
@@ -31,7 +29,9 @@ The `/app/api/content/route.ts` route will be an HTTP adapter over the same norm
 - Components receive props and do not import JSON, Zod, or filesystem APIs.
 - `app/page.tsx` may import server-side content access when the content layer exists.
 - Keep shadcn components owned source in `components/ui`.
-- Keep feature behavior out of `components/layout`; layout is visual structure only.
+- Keep reusable product primitives in `components/app`; do not create global `cards/` or `visuals/` dumping grounds.
+- Keep feature behavior out of `components/shell`; shell is global app chrome only.
+- Keep section-specific visualizations colocated with their section.
 - Keep app-wide providers in `components/providers/`, not in visual layout folders.
 - Keep `lib/utils.ts` as the canonical utility module for shadcn's `cn()`.
 - Do not add a `src` directory.

@@ -2,18 +2,18 @@ import type { ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-type IconFrameProps = ComponentPropsWithoutRef<"span"> & {
+type AppIconFrameProps = ComponentPropsWithoutRef<"span"> & {
   size?: "sm" | "md" | "lg";
   shape?: "square" | "circle";
 };
 
-export function IconFrame({
+export function AppIconFrame({
   children,
   className,
   size = "md",
   shape = "square",
   ...props
-}: IconFrameProps) {
+}: AppIconFrameProps) {
   return (
     <span
       className={cn(
