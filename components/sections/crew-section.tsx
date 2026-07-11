@@ -102,8 +102,20 @@ export function CrewSection({ crew }: CrewSectionProps) {
                     </div>
                   </CardContent>
 
-                  <CardFooter className="mt-auto flex-col items-stretch gap-4 border-surface-border bg-surface-glass">
-                    <div className="flex flex-col gap-1.5">
+                  <CardFooter className="relative mt-auto flex-col items-stretch gap-4 overflow-hidden border-surface-border bg-surface-glass">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-5 -right-5 grid size-28 grid-cols-3 gap-2 opacity-50 transition duration-300 group-hover/member:opacity-80"
+                    >
+                      {Array.from({ length: 9 }, (_, index) => (
+                        <span
+                          className="size-1.5 rounded-full bg-(--member-accent,var(--brand)) shadow-[0_0_18px_color-mix(in_oklch,var(--member-accent,var(--brand))_70%,transparent)]"
+                          key={index}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="relative z-10 flex flex-col gap-1.5">
                       {member.currentFocus ? (
                         <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
                           Currently
@@ -122,7 +134,7 @@ export function CrewSection({ crew }: CrewSectionProps) {
                     </div>
 
                     {visibleLinks.length > 0 ? (
-                      <div className="flex gap-2">
+                      <div className="relative z-10 flex gap-2">
                         {visibleLinks.map((link) => {
                           const key = link.label.toLowerCase();
                           const Icon =
