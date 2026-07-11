@@ -2,27 +2,27 @@ import type { ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-type SectionShellProps = ComponentPropsWithoutRef<"section"> & {
+type AppSectionProps = ComponentPropsWithoutRef<"section"> & {
   containerClassName?: string;
   ariaLabelledby?: string;
 };
 
-export function SectionShell({
+export function AppSection({
   children,
   className,
   containerClassName,
   ariaLabelledby,
   ...props
-}: SectionShellProps) {
+}: AppSectionProps) {
   return (
     <section
       aria-labelledby={ariaLabelledby}
-      className={cn("relative overflow-hidden py-24 sm:py-32", className)}
+      className={cn("relative py-24 md:py-32", className)}
       {...props}
     >
       <div
         className={cn(
-          "mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-10",
+          "mx-auto w-full max-w-7xl px-6 md:px-8",
           containerClassName,
         )}
       >

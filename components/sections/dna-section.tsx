@@ -6,9 +6,9 @@ import {
   Share2,
 } from "lucide-react";
 
+import { AppCard } from "@/components/cards";
+import { AppSection, AppSectionHeader } from "@/components/layout";
 import { IconFrame } from "@/components/visuals";
-import { SectionHeader, SectionShell } from "@/components/layout";
-import { SurfaceCard } from "@/components/cards";
 import type { SiteContent } from "@/lib/content";
 
 type DnaSectionProps = {
@@ -23,14 +23,14 @@ export function DnaSection({ dna }: DnaSectionProps) {
   }
 
   return (
-    <SectionShell
+    <AppSection
       ariaLabelledby={`${dna.id}-title`}
       className="bg-[linear-gradient(to_bottom,var(--background),color-mix(in_oklch,var(--surface)_70%,var(--background)))]"
       id={dna.id}
     >
-      <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-16">
-        <div className="lg:sticky lg:top-28">
-          <SectionHeader
+      <div className="grid gap-10 md:grid-cols-[0.82fr_1.18fr] md:items-start md:gap-16">
+        <div className="flex flex-col gap-8 md:sticky md:top-28 md:self-start">
+          <AppSectionHeader
             description={dna.description}
             eyebrow={dna.eyebrow}
             title={dna.title}
@@ -38,20 +38,20 @@ export function DnaSection({ dna }: DnaSectionProps) {
           />
 
           {dna.quote ? (
-            <figure className="mt-8 border-l-2 border-brand pl-5">
-              <blockquote className="font-mono text-sm italic leading-7 text-muted-foreground sm:text-base">
+            <figure className="border-l-2 border-brand pl-5">
+              <blockquote className="font-mono text-sm italic leading-7 text-muted-foreground md:text-base">
                 “{dna.quote}”
               </blockquote>
             </figure>
           ) : null}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4">
           {dna.principles.map((principle, index) => {
             const Icon = principleIcons[index % principleIcons.length];
 
             return (
-              <SurfaceCard
+              <AppCard
                 as="article"
                 className="group/dna min-h-72 overflow-hidden rounded-3xl p-6"
                 key={principle.label}
@@ -69,20 +69,20 @@ export function DnaSection({ dna }: DnaSectionProps) {
                   </p>
                 </div>
 
-                <h3 className="mt-8 text-2xl font-semibold tracking-tight text-foreground">
+                <h3 className="text-2xl font-semibold tracking-tight text-foreground">
                   {principle.label}
                 </h3>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
+                <p className="text-sm leading-6 text-muted-foreground md:text-base md:leading-7">
                   {principle.description}
                 </p>
 
                 <DnaMicroVisual variant={index % 3} />
-              </SurfaceCard>
+              </AppCard>
             );
           })}
         </div>
       </div>
-    </SectionShell>
+    </AppSection>
   );
 }
 
@@ -91,7 +91,7 @@ function DnaMicroVisual({ variant }: { variant: number }) {
     return (
       <svg
         aria-hidden="true"
-        className="mt-8 h-20 w-full text-brand opacity-70"
+        className="h-20 w-full text-brand opacity-70"
         fill="none"
         viewBox="0 0 260 80"
       >
@@ -118,7 +118,7 @@ function DnaMicroVisual({ variant }: { variant: number }) {
     return (
       <div
         aria-hidden="true"
-        className="mt-10 flex h-20 items-center justify-center"
+        className="flex h-20 items-center justify-center"
       >
         <div className="relative size-20 rounded-full border border-dashed border-brand/55">
           <span className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand" />
@@ -131,7 +131,7 @@ function DnaMicroVisual({ variant }: { variant: number }) {
   return (
     <div
       aria-hidden="true"
-      className="mt-10 grid grid-cols-4 gap-5 opacity-70"
+      className="grid grid-cols-4 gap-5 opacity-70"
     >
       {Array.from({ length: 4 }, (_, index) => (
         <span

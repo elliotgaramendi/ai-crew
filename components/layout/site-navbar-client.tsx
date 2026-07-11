@@ -111,7 +111,7 @@ export function SiteNavbarClient({
           {commandHint ? (
             <Button
               aria-label="Open command palette"
-              className="hidden font-mono text-xs text-muted-foreground lg:inline-flex"
+              className="hidden font-mono text-xs text-muted-foreground md:inline-flex"
               onClick={openCommandPalette}
               size="sm"
               type="button"

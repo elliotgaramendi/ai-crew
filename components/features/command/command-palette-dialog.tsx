@@ -33,7 +33,7 @@ export function CommandPaletteDialog({
 }: CommandPaletteDialogProps) {
   return (
     <CommandDialog
-      className="border border-surface-border bg-surface-glass shadow-ai-glass backdrop-blur-xl sm:max-w-xl"
+      className="border border-surface-border bg-surface-glass shadow-ai-glass backdrop-blur-xl md:max-w-xl"
       description="Search sections, projects, research, and links."
       onOpenChange={onOpenChange}
       open={open}

@@ -2,8 +2,8 @@ import { ExternalLink } from "lucide-react";
 import type { CSSProperties } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
-import { SurfaceCard } from "@/components/cards";
-import { SectionHeader, SectionShell } from "@/components/layout";
+import { AppCard } from "@/components/cards";
+import { AppSection, AppSectionHeader } from "@/components/layout";
 import { CrewAvatar } from "@/components/sections/crew-avatar";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -35,20 +35,20 @@ export function CrewSection({ crew }: CrewSectionProps) {
   }
 
   return (
-    <SectionShell
+    <AppSection
       ariaLabelledby={`${crew.id}-title`}
       className="bg-background"
       id={crew.id}
     >
       <div className="flex flex-col gap-12">
-        <SectionHeader
+        <AppSectionHeader
           description={crew.description}
           eyebrow={crew.eyebrow}
           title={crew.title}
           titleId={`${crew.id}-title`}
         />
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4">
           {crew.items.map((member) => {
             const style: MemberCardStyle = member.accent
               ? { "--member-accent": member.accent }
@@ -56,7 +56,7 @@ export function CrewSection({ crew }: CrewSectionProps) {
             const visibleLinks = member.links.filter((link) => link.href);
 
             return (
-              <SurfaceCard
+              <AppCard
                 as="li"
                 className="group/member relative rounded-3xl p-0 transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_oklch,var(--member-accent,var(--brand))_52%,var(--surface-border))] hover:shadow-[0_28px_90px_color-mix(in_oklch,var(--member-accent,var(--brand))_22%,transparent)]"
                 key={member.name}
@@ -109,7 +109,7 @@ export function CrewSection({ crew }: CrewSectionProps) {
                     >
                       {Array.from({ length: 9 }, (_, index) => (
                         <span
-                          className="size-1.5 rounded-full bg-(--member-accent,var(--brand)) shadow-[0_0_18px_color-mix(in_oklch,var(--member-accent,var(--brand))_70%,transparent)]"
+                          className="size-1.5 rounded-full bg-[var(--member-accent,var(--brand))] shadow-[0_0_18px_color-mix(in_oklch,var(--member-accent,var(--brand))_70%,transparent)]"
                           key={index}
                         />
                       ))}
@@ -162,11 +162,11 @@ export function CrewSection({ crew }: CrewSectionProps) {
                     ) : null}
                   </CardFooter>
                 </article>
-              </SurfaceCard>
+              </AppCard>
             );
           })}
         </ul>
       </div>
-    </SectionShell>
+    </AppSection>
   );
 }

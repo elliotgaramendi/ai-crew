@@ -1,1 +1,1 @@
-export { SurfaceCard } from "@/components/cards/surface-card";
+export { AppCard } from "@/components/cards/app-card";

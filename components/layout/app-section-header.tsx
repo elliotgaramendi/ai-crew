@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-type SectionHeaderProps = HTMLAttributes<HTMLDivElement> & {
+type AppSectionHeaderProps = HTMLAttributes<HTMLDivElement> & {
   eyebrow?: string | null;
   title: string;
   description?: string | null;
@@ -12,7 +12,7 @@ type SectionHeaderProps = HTMLAttributes<HTMLDivElement> & {
   titleId?: string;
 };
 
-export function SectionHeader({
+export function AppSectionHeader({
   eyebrow,
   title,
   description,
@@ -21,13 +21,13 @@ export function SectionHeader({
   titleId,
   className,
   ...props
-}: SectionHeaderProps) {
+}: AppSectionHeaderProps) {
   const Title = titleAs ?? "h2";
 
   return (
     <div
       className={cn(
-        "max-w-3xl",
+        "flex max-w-3xl flex-col gap-5",
         align === "center" && "mx-auto text-center",
         className,
       )}
@@ -36,19 +36,22 @@ export function SectionHeader({
       {eyebrow ? (
         <Badge
           variant="outline"
-          className="mb-5 font-mono uppercase tracking-[0.22em]"
+          className={cn(
+            "w-fit font-mono uppercase tracking-[0.22em]",
+            align === "center" && "self-center",
+          )}
         >
           {eyebrow}
         </Badge>
       ) : null}
       <Title
-        className="font-heading text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl lg:text-6xl"
+        className="font-heading text-4xl font-semibold tracking-tight text-balance text-foreground md:text-6xl"
         id={titleId}
       >
         {title}
       </Title>
       {description ? (
-        <p className="mt-5 text-base leading-7 text-pretty text-muted-foreground sm:text-lg">
+        <p className="text-base leading-7 text-pretty text-muted-foreground md:text-lg">
           {description}
         </p>
       ) : null}

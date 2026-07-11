@@ -3,19 +3,19 @@ import { createElement, type ComponentPropsWithoutRef } from "react";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-type SurfaceCardProps = ComponentPropsWithoutRef<"div"> & {
+type AppCardProps = ComponentPropsWithoutRef<"div"> & {
   as?: "div" | "article" | "li";
   size?: "default" | "sm";
   variant?: "default" | "glass" | "interactive";
 };
 
-export function SurfaceCard({
+export function AppCard({
   as,
   className,
   size = "default",
   variant = "default",
   ...props
-}: SurfaceCardProps) {
+}: AppCardProps) {
   const classes = cn(
     "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-surface-border bg-surface-elevated py-(--card-spacing) text-card-foreground shadow-ai-soft [--card-spacing:--spacing(4)] data-[size=sm]:[--card-spacing:--spacing(3)]",
     variant === "glass" && "bg-surface-glass shadow-ai-glass backdrop-blur-xl",

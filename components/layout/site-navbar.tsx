@@ -13,7 +13,7 @@ export function SiteNavbar({
   commandHint,
 }: SiteNavbarProps) {
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 md:px-6">
       <SiteNavbarClient
         commandHint={commandHint}
         navigation={navigation}
