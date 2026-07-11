@@ -6,6 +6,7 @@ import { DnaSection } from "@/components/sections/dna-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { ResearchSection } from "@/components/sections/research-section";
+import { StackSection } from "@/components/sections/stack/stack-section";
 import { createCommandGroups } from "@/lib/content/command-actions";
 import { getContent } from "@/lib/content";
 
@@ -27,6 +28,7 @@ export default async function Home() {
         <DnaSection dna={content.dna} />
         <ResearchSection research={content.research} />
         <ProjectsSection projects={content.projects} />
+        <StackSection technologies={content.technologies} />
       </main>
     </CommandPaletteProvider>
   );
