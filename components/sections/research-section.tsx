@@ -36,7 +36,7 @@ export function ResearchSection({ research }: ResearchSectionProps) {
         />
 
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,28rem),1fr))] gap-4">
-          <AppCard className="rounded-[2rem] p-0" variant="glass">
+          <AppCard className="rounded-[2rem]" variant="glass">
             <CardHeader>
               <CardDescription className="font-mono uppercase tracking-[0.18em]">
                 Research map · {research.threads.length} threads
@@ -48,7 +48,7 @@ export function ResearchSection({ research }: ResearchSectionProps) {
             </CardContent>
           </AppCard>
 
-          <AppCard className="rounded-[2rem] p-0" variant="glass">
+          <AppCard className="rounded-[2rem]" variant="glass">
             <CardHeader>
               <CardDescription className="font-mono uppercase tracking-[0.18em]">
                 Multi-agent pipeline · Reference architecture

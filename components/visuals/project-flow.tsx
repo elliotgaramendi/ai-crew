@@ -16,7 +16,7 @@ export function ProjectFlow({ nodes, type, className }: ProjectFlowProps) {
         className,
       )}
     >
-      <div className="absolute inset-0 bg-[linear-gradient(color-mix(in_oklch,var(--foreground)_4%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklch,var(--foreground)_4%,transparent)_1px,transparent_1px)] bg-[size:28px_28px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(color-mix(in_oklch,var(--foreground)_4%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklch,var(--foreground)_4%,transparent)_1px,transparent_1px)] bg-size-[28px_28px]" />
       <div className="absolute -right-10 -top-10 size-40 rounded-full bg-brand/15 blur-3xl" />
       <div className="absolute -bottom-12 left-8 size-32 rounded-full bg-brand-2/15 blur-3xl" />
 

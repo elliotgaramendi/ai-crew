@@ -49,7 +49,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             return (
               <AppCard
                 as="article"
-                className="group/project rounded-[2rem] p-0 transition duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-ai-glass"
+                className="group/project rounded-[2rem] transition duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-ai-glass"
                 key={project.title}
                 variant="glass"
               >

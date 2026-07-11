@@ -35,7 +35,7 @@ export function AgentPipeline({ metrics = [], className }: AgentPipelineProps) {
         className,
       )}
     >
-      <div className="absolute inset-0 bg-[linear-gradient(color-mix(in_oklch,var(--foreground)_5%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklch,var(--foreground)_5%,transparent)_1px,transparent_1px)] bg-[size:32px_32px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(color-mix(in_oklch,var(--foreground)_5%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklch,var(--foreground)_5%,transparent)_1px,transparent_1px)] bg-size-[32px_32px]" />
 
       <div className="relative aspect-[1.12] min-h-72">
         <svg

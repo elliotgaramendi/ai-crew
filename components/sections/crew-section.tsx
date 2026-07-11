@@ -109,7 +109,7 @@ export function CrewSection({ crew }: CrewSectionProps) {
                     >
                       {Array.from({ length: 9 }, (_, index) => (
                         <span
-                          className="size-1.5 rounded-full bg-[var(--member-accent,var(--brand))] shadow-[0_0_18px_color-mix(in_oklch,var(--member-accent,var(--brand))_70%,transparent)]"
+                          className="size-1.5 rounded-full bg-(--member-accent,var(--brand)) shadow-[0_0_18px_color-mix(in_oklch,var(--member-accent,var(--brand))_70%,transparent)]"
                           key={index}
                         />
                       ))}

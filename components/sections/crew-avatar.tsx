@@ -15,7 +15,7 @@ export function CrewAvatar({ accent, alt, initials, src }: CrewAvatarProps) {
   const shouldShowImage = Boolean(src) && !hasImageError;
 
   return (
-    <div className="relative -mt-(--card-spacing) aspect-[4/3] overflow-hidden border-b border-surface-border bg-[linear-gradient(135deg,color-mix(in_oklch,var(--member-accent,var(--brand))_22%,var(--surface)),var(--surface-elevated))]">
+    <div className="relative -mt-(--card-spacing) aspect-4/3 overflow-hidden border-b border-surface-border bg-[linear-gradient(135deg,color-mix(in_oklch,var(--member-accent,var(--brand))_22%,var(--surface)),var(--surface-elevated))]">
       {shouldShowImage ? (
         <Image
           alt={alt}
