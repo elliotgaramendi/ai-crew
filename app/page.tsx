@@ -4,6 +4,7 @@ import { ScrollProgress } from "@/components/features/scroll";
 import { CrewSection } from "@/components/sections/crew-section";
 import { DnaSection } from "@/components/sections/dna-section";
 import { HeroSection } from "@/components/sections/hero-section";
+import { ResearchSection } from "@/components/sections/research-section";
 import { createCommandGroups } from "@/lib/content/command-actions";
 import { getContent } from "@/lib/content";
 
@@ -23,6 +24,7 @@ export default async function Home() {
         <HeroSection hero={content.hero} stats={content.stats.items} />
         <CrewSection crew={content.crew} />
         <DnaSection dna={content.dna} />
+        <ResearchSection research={content.research} />
       </main>
     </CommandPaletteProvider>
   );
