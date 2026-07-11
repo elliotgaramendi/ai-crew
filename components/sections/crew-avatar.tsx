@@ -15,29 +15,32 @@ export function CrewAvatar({ accent, alt, initials, src }: CrewAvatarProps) {
   const shouldShowImage = Boolean(src) && !hasImageError;
 
   return (
-    <div className="relative flex aspect-[16/8.5] items-center justify-center overflow-hidden rounded-2xl border border-surface-border bg-[radial-gradient(circle_at_50%_45%,color-mix(in_oklch,var(--member-accent,var(--brand))_28%,transparent),transparent_36%),linear-gradient(135deg,var(--surface),var(--surface-elevated))]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,color-mix(in_oklch,var(--member-accent,var(--brand))_22%,transparent),transparent_28%)]" />
-      <div className="absolute inset-5 rounded-2xl border border-surface-border/70" />
-
+    <div className="relative -mt-(--card-spacing) aspect-[4/3] overflow-hidden border-b border-surface-border bg-[linear-gradient(135deg,color-mix(in_oklch,var(--member-accent,var(--brand))_22%,var(--surface)),var(--surface-elevated))]">
       {shouldShowImage ? (
         <Image
           alt={alt}
-          className="relative size-20 rounded-full border border-surface-border object-cover shadow-ai-soft"
-          height={160}
+          className="size-full object-cover transition duration-500 group-hover/member:scale-[1.03]"
+          height={520}
           onError={() => setHasImageError(true)}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           src={src ?? ""}
-          width={160}
+          width={640}
         />
       ) : (
-        <span
-          aria-label={alt}
-          className="relative flex size-20 items-center justify-center rounded-full border border-surface-border bg-background/80 font-mono text-xl font-semibold shadow-ai-soft"
-          role="img"
-          style={{ color: accent ?? undefined }}
-        >
-          {initials}
-        </span>
+        <div className="flex size-full items-center justify-center">
+          <span
+            aria-label={alt}
+            className="flex size-24 items-center justify-center rounded-full border border-surface-border bg-background/80 font-mono text-2xl font-semibold shadow-ai-soft"
+            role="img"
+            style={{ color: accent ?? undefined }}
+          >
+            {initials}
+          </span>
+        </div>
       )}
+
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_45%,color-mix(in_oklch,var(--background)_55%,transparent))]" />
+      <div className="pointer-events-none absolute inset-x-6 bottom-0 h-px bg-[linear-gradient(90deg,transparent,var(--member-accent,var(--brand)),transparent)]" />
     </div>
   );
 }
