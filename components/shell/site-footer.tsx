@@ -8,7 +8,7 @@ type SiteFooterProps = {
 
 export function SiteFooter({ footer, site }: SiteFooterProps) {
   return (
-    <footer className="bg-background px-6 pb-10 md:px-8">
+    <footer className="bg-background p-6">
       <div className="mx-auto w-full max-w-7xl">
         <Separator className="bg-surface-border" />
         <div className="grid gap-8 py-10 text-sm text-muted-foreground md:grid-cols-3 md:items-start">
@@ -28,7 +28,7 @@ export function SiteFooter({ footer, site }: SiteFooterProps) {
 
           <div className="flex flex-col gap-2 md:text-right">
             <p className="italic">{footer.credits}</p>
-            <p>Made with love by {footer.brand}.</p>
+            <p>Made with love.</p>
           </div>
         </div>
       </div>

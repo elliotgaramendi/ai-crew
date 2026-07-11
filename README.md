@@ -1,12 +1,13 @@
 # AI Crew
 
-Premium web experience for IAgent Crew, an AI Engineering Lab.
+Premium web experience for AI Crew, an AI Engineering Lab.
 
 ## Getting Started
 
-Install dependencies and run the development server:
+Install dependencies and run the development server with pnpm:
 
 ```bash
+pnpm install
 pnpm dev
 ```
 
@@ -16,7 +17,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ```bash
 pnpm lint
+pnpm typecheck
 pnpm build
+pnpm validate
 pnpm start
 ```
 
@@ -29,10 +32,28 @@ pnpm start
 
 ## Architecture Direction
 
-The site will be data-driven from `data/ai-crew.content.json`, validated and normalized through `lib/content`, and exposed through an internal API route for future integrations.
+The site is data-driven from `data/ai-crew.content.json`, validated and normalized through `lib/content`, and exposed through `/api/content` for future integrations. Server Components read content directly through `getContent()` to avoid self-fetching.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project includes `vercel.json` with pnpm install and build commands.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm validate
+```
+
+Then import the repository in Vercel. Vercel will run:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+## Docker / VPS
+
+The Next.js config uses `output: "standalone"` so the app can run in a small production container.
+
+```bash
+docker build -t ai-crew .
+docker run --rm -p 3000:3000 ai-crew
+```
