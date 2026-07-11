@@ -7,7 +7,7 @@ Premium website for **AI Crew**, an AI engineering lab building intelligent syst
 ## Links
 
 - Repository: [github.com/elliotgaramendi/ai-crew](https://github.com/elliotgaramendi/ai-crew)
-- CV: [elliotgaramendi.github.io/elliotgaramendi-cv](https://elliotgaramendi.github.io/elliotgaramendi-cv/)
+- Demo: [elliotgaramendi.github.io/elliotgaramendi-cv](https://ai-crew-unmsm.vercel.app/)
 
 ## Quick Start
 
