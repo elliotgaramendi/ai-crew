@@ -24,22 +24,24 @@ Open [http://localhost:3000](http://localhost:3000).
 pnpm dev
 pnpm lint
 pnpm typecheck
+pnpm test:unit
+pnpm test:e2e
 pnpm build
 pnpm validate
 ```
+
+## Testing
+
+- `pnpm test:unit` runs fast unit and component tests with Vitest.
+- `pnpm test:e2e` runs browser tests with Playwright.
+- `pnpm validate` runs lint, typecheck, unit/component tests, and production build.
 
 ## Main Stack
 
 - Next.js 16
 - React 19
-- React Three Fiber
 - Three.js
-- Motion
 - shadcn/ui
-- Base UI
-- next-themes
-- cmdk
-- Zod
 
 ## Deploy
 

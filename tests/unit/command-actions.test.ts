@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { createCommandGroups } from "@/lib/content/command-actions";
 import { getContent } from "@/lib/content";
+import { createCommandGroups } from "@/lib/content/command-actions";
 
 describe("command actions", () => {
   it("builds grouped actions from normalized content", () => {
