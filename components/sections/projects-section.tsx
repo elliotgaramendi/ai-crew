@@ -42,7 +42,9 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           {projects.items.map((project, index) => {
             const cta = project.primaryCta?.href ? project.primaryCta : null;
             const diagramNodes =
-              project.diagram?.nodes.length ? project.diagram.nodes : project.architectureFlow;
+              project.diagram?.nodes.length
+                ? project.diagram.nodes
+                : project.architectureFlow;
 
             return (
               <AppCard
@@ -115,7 +117,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     <a
                       className={cn(
                         buttonVariants({ size: "sm", variant: "outline" }),
-                        "rounded-full border-surface-border bg-background/45 shadow-ai-soft hover:bg-surface-highlight",
+                        "h-auto min-h-8 whitespace-normal rounded-full border-surface-border bg-background/45 text-left shadow-ai-soft hover:bg-surface-highlight",
                       )}
                       href={cta.href ?? undefined}
                       rel={cta.external ? "noopener noreferrer" : undefined}
@@ -137,11 +139,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
 function ProjectBrief({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-surface-border bg-background/45 p-4">
+    <div className="flex flex-col gap-2 rounded-2xl border border-surface-border bg-background/45 p-4">
       <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground">
         {label}
       </p>
-      <p className="mt-2 text-sm leading-6 text-foreground">{value}</p>
+      <p className="text-sm leading-6 text-foreground">{value}</p>
     </div>
   );
 }

@@ -64,7 +64,10 @@ export function ResearchSection({ research }: ResearchSectionProps) {
         {research.documents.length > 0 ? (
           <AppCard className="rounded-[2rem]" variant="interactive">
             <CardHeader className="gap-3">
-              <Badge className="w-fit font-mono uppercase tracking-[0.18em]" variant="outline">
+              <Badge
+                className="w-fit font-mono uppercase tracking-[0.18em]"
+                variant="outline"
+              >
                 Lab notes
               </Badge>
               <CardTitle className="text-2xl">Open research documents</CardTitle>
