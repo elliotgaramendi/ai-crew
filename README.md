@@ -1,59 +1,61 @@
-# AI Crew
+# AI Crew — Intelligent Systems Lab
 
-Premium web experience for AI Crew, an AI Engineering Lab.
+Premium website for **AI Crew**, an AI engineering lab building intelligent systems, agent workflows, data platforms, and production-grade AI experiences.
 
-## Getting Started
+![AI Crew preview](./public/ai-crew-preview.png)
 
-Install dependencies and run the development server with pnpm:
+## Links
+
+- Repository: [github.com/elliotgaramendi/ai-crew](https://github.com/elliotgaramendi/ai-crew)
+- CV: [elliotgaramendi.github.io/elliotgaramendi-cv](https://elliotgaramendi.github.io/elliotgaramendi-cv/)
+
+## Quick Start
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
 ```bash
+pnpm dev
 pnpm lint
 pnpm typecheck
 pnpm build
 pnpm validate
-pnpm start
 ```
 
-## Stack
+## Main Stack
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- React Compiler
+- Next.js 16
+- React 19
+- React Three Fiber
+- Three.js
+- Motion
+- shadcn/ui
+- Base UI
+- next-themes
+- cmdk
+- Zod
 
-## Architecture Direction
+## Deploy
 
-The site is data-driven from `data/ai-crew.content.json`, validated and normalized through `lib/content`, and exposed through `/api/content` for future integrations. Server Components read content directly through `getContent()` to avoid self-fetching.
-
-## Deploy on Vercel
-
-This project includes `vercel.json` with pnpm install and build commands.
+Ready for Vercel:
 
 ```bash
 pnpm validate
 ```
 
-Then import the repository in Vercel. Vercel will run:
-
-```bash
-pnpm install --frozen-lockfile
-pnpm build
-```
-
-## Docker / VPS
-
-The Next.js config uses `output: "standalone"` so the app can run in a small production container.
+Future-ready for VPS/Docker:
 
 ```bash
 docker build -t ai-crew .
 docker run --rm -p 3000:3000 ai-crew
 ```
+
+## Author
+
+Made with love by [Elliot Garamendi](https://github.com/elliotgaramendi).
