@@ -14,6 +14,6 @@ export const siteConfig = {
   name: "IAgent Crew",
   shortName: "AI Crew",
   description: "AI Engineering Lab building intelligent systems.",
-  url: "https://example.com",
+  url: "https://aiagentcrew.dev/",
   sectionIds,
 } as const;

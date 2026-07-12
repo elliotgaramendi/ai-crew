@@ -36,17 +36,32 @@ export function generateMetadata(): Metadata {
 
     return {
       metadataBase: getMetadataBase(site.url),
+      applicationName: site.name,
       title,
       description,
       keywords: seo.keywords,
+      alternates: {
+        canonical: "/",
+      },
+      category: "technology",
+      icons: {
+        icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+        shortcut: "/icon.svg",
+      },
       openGraph: {
         title,
         description,
-        images: image ? [{ url: image }] : undefined,
-        locale: "en",
+        images: image
+          ? [{ url: image, width: 1920, height: 1080, alt: `${site.name} — Intelligent Systems Lab` }]
+          : undefined,
+        locale: "en_US",
         siteName: site.name,
         type: "website",
-        url: site.url,
+        url: "/",
+      },
+      robots: {
+        index: true,
+        follow: true,
       },
       twitter: {
         card: "summary_large_image",

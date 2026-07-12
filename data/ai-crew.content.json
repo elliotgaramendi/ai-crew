@@ -5,7 +5,7 @@
     "name": "AI Crew",
     "shortName": "AI Crew",
     "description": "An AI Engineering crew building intelligent systems with reason, purpose, and real-world value.",
-    "url": "https://elliotgaramendi.github.io/elliotgaramendi-cv/",
+    "url": "https://aiagentcrew.dev/",
     "location": "Lima, Peru",
     "institution": {
       "program": "Master's in Artificial Intelligence",
@@ -24,7 +24,7 @@
       "Lima",
       "UNMSM"
     ],
-    "image": "https://i.postimg.cc/x9MyhM3D/react-system.webp"
+    "image": "/ai-crew-preview.png"
   },
   "navigation": [
     {
