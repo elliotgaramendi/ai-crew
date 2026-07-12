@@ -43,19 +43,39 @@ pnpm validate
 - Three.js
 - shadcn/ui
 
-## Deploy
+## Despliegue en VPS con Docker Compose
 
-Ready for Vercel:
+Valida localmente el lint, los tipos, las pruebas unitarias y el build de producción:
 
 ```bash
+pnpm install --frozen-lockfile
 pnpm validate
 ```
 
-Future-ready for VPS/Docker:
+Construye e inicia el contenedor:
 
 ```bash
-docker build -t ai-crew .
-docker run --rm -p 3000:3000 ai-crew
+docker compose build
+docker compose up -d
+```
+
+La aplicación queda disponible únicamente en `127.0.0.1:3001`; no se publica directamente a Internet. La arquitectura de producción es:
+
+```text
+Internet → Nginx en el host → 127.0.0.1:3001 → Docker → Next.js:3000
+```
+
+Consulta el estado y los logs:
+
+```bash
+docker compose ps
+docker compose logs --tail=100 ai-crew
+```
+
+Detén la aplicación:
+
+```bash
+docker compose down
 ```
 
 ## Author
