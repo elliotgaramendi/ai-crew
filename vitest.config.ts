@@ -5,13 +5,13 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname),
-      "server-only": path.resolve(__dirname, "test/server-only.ts"),
+      "server-only": path.resolve(__dirname, "tests/setup/server-only.ts"),
     },
   },
   test: {
     environment: "jsdom",
     globals: true,
-    setupFiles: ["./test/setup.ts"],
+    setupFiles: ["./tests/setup/vitest.setup.ts"],
     css: true,
     include: ["tests/unit/**/*.test.ts", "tests/components/**/*.test.tsx"],
   },
